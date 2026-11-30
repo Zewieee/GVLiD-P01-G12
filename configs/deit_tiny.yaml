@@ -1,0 +1,7 @@
+inherit: base.yaml
+model:
+  name: deit_tiny
+  timm_id: deit_tiny_patch16_224.fb_in1k   # Touvron et al., 2021, ImageNet-1k; optional alternative to ConvNeXt-Tiny
+  pretrained: true
+train:
+  channels_last: false                     # no effect on a transformer

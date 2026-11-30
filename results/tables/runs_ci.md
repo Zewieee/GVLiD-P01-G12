@@ -1,0 +1,42 @@
+# Every run, with stratified bootstrap 95% intervals
+
+| split_name | model | seed | macro-F1 [95% CI] | accuracy [95% CI] | best_epoch | epochs_run | train_minutes | peak_gpu_memory_mb |
+|---|---|---|---|---|---|---|---|---|
+| iid_group_seed42 | convnext_tiny | 0 | 0.984 [0.953, 1.000] | 0.993 [0.984, 1.000] | 8 | 15 | 2.398 | 4461.0 |
+| iid_group_seed42 | convnext_tiny | 1 | 0.917 [0.851, 0.970] | 0.977 [0.961, 0.990] | 5 | 12 | 1.84 | 4461.0 |
+| iid_group_seed42 | convnext_tiny | 2 | 0.998 [0.994, 1.000] | 0.997 [0.990, 1.000] | 14 | 21 | 3.151 | 4461.0 |
+| iid_group_seed42 | mobilenetv3_small | 0 | 0.950 [0.898, 0.993] | 0.987 [0.974, 0.997] | 16 | 23 | 2.973 | 591.2 |
+| iid_group_seed42 | mobilenetv3_small | 1 | 0.937 [0.881, 0.984] | 0.980 [0.964, 0.993] | 18 | 25 | 3.266 | 591.2 |
+| iid_group_seed42 | mobilenetv3_small | 2 | 0.940 [0.884, 0.984] | 0.980 [0.964, 0.993] | 10 | 17 | 2.27 | 591.2 |
+| iid_group_seed42 | resnet18 | 0 | 0.979 [0.943, 1.000] | 0.993 [0.984, 1.000] | 16 | 23 | 2.892 | 1026.6 |
+| iid_group_seed42 | resnet18 | 1 | 0.986 [0.958, 1.000] | 0.997 [0.990, 1.000] | 10 | 17 | 2.1 | 1025.0 |
+| iid_group_seed42 | resnet18 | 2 | 0.979 [0.954, 1.000] | 0.990 [0.977, 1.000] | 9 | 16 | 1.978 | 1025.0 |
+| iid_group_seed42 | simple_cnn | 0 | 0.917 [0.861, 0.966] | 0.967 [0.948, 0.984] | 22 | 34 | 4.149 | 588.6 |
+| iid_group_seed42 | simple_cnn | 1 | 0.964 [0.922, 0.993] | 0.984 [0.967, 0.997] | 37 | 49 | 5.817 | 588.6 |
+| iid_group_seed42 | simple_cnn | 2 | 0.969 [0.924, 1.000] | 0.990 [0.977, 1.000] | 42 | 54 | 6.648 | 588.6 |
+| iid_naive_seed42 | resnet18 | 0 | 0.878 [0.850, 0.906] | 0.891 [0.866, 0.916] | 26 | 30 | 6.131 | 1027.2 |
+| iid_naive_seed42 | simple_cnn | 0 | 0.873 [0.846, 0.901] | 0.887 [0.862, 0.912] | 55 | 60 | 11.668 | 588.6 |
+| iid_sizematched_vineyard_seed42 | convnext_tiny | 0 | 0.934 [0.876, 0.982] | 0.977 [0.961, 0.990] | 13 | 20 | 3.273 | 4459.4 |
+| iid_sizematched_vineyard_seed42 | convnext_tiny | 1 | 0.962 [0.912, 1.000] | 0.990 [0.977, 1.000] | 12 | 19 | 3.137 | 4459.4 |
+| iid_sizematched_vineyard_seed42 | convnext_tiny | 2 | 0.975 [0.936, 0.998] | 0.987 [0.974, 0.997] | 7 | 14 | 2.293 | 4459.4 |
+| iid_sizematched_vineyard_seed42 | mobilenetv3_small | 0 | 0.979 [0.943, 1.000] | 0.993 [0.984, 1.000] | 24 | 30 | 4.051 | 590.2 |
+| iid_sizematched_vineyard_seed42 | mobilenetv3_small | 1 | 0.953 [0.897, 0.993] | 0.987 [0.974, 0.997] | 24 | 30 | 4.065 | 590.2 |
+| iid_sizematched_vineyard_seed42 | mobilenetv3_small | 2 | 0.953 [0.901, 0.993] | 0.987 [0.974, 0.997] | 19 | 26 | 3.587 | 590.2 |
+| iid_sizematched_vineyard_seed42 | resnet18 | 0 | 0.948 [0.898, 0.990] | 0.987 [0.974, 0.997] | 15 | 22 | 2.918 | 1026.7 |
+| iid_sizematched_vineyard_seed42 | resnet18 | 1 | 0.929 [0.875, 0.974] | 0.974 [0.954, 0.990] | 9 | 16 | 2.067 | 1025.2 |
+| iid_sizematched_vineyard_seed42 | resnet18 | 2 | 0.927 [0.870, 0.976] | 0.974 [0.958, 0.990] | 4 | 11 | 1.462 | 1026.4 |
+| iid_sizematched_vineyard_seed42 | simple_cnn | 0 | 0.957 [0.904, 1.000] | 0.990 [0.977, 1.000] | 44 | 56 | 7.219 | 587.9 |
+| iid_sizematched_vineyard_seed42 | simple_cnn | 1 | 0.872 [0.804, 0.934] | 0.932 [0.902, 0.958] | 9 | 21 | 2.681 | 587.9 |
+| iid_sizematched_vineyard_seed42 | simple_cnn | 2 | 0.931 [0.879, 0.977] | 0.974 [0.954, 0.990] | 39 | 51 | 6.639 | 587.9 |
+| ood_vineyard_seed42 | convnext_tiny | 0 | 0.979 [0.953, 0.999] | 0.990 [0.983, 0.998] | 9 | 16 | 2.69 | 4459.4 |
+| ood_vineyard_seed42 | convnext_tiny | 1 | 0.960 [0.925, 0.990] | 0.989 [0.979, 0.996] | 5 | 12 | 1.991 | 4459.4 |
+| ood_vineyard_seed42 | convnext_tiny | 2 | 0.946 [0.905, 0.981] | 0.983 [0.971, 0.992] | 5 | 12 | 1.993 | 4459.4 |
+| ood_vineyard_seed42 | mobilenetv3_small | 0 | 0.957 [0.918, 0.991] | 0.990 [0.983, 0.998] | 22 | 29 | 4.06 | 590.2 |
+| ood_vineyard_seed42 | mobilenetv3_small | 1 | 0.940 [0.895, 0.976] | 0.981 [0.970, 0.990] | 9 | 16 | 2.247 | 590.2 |
+| ood_vineyard_seed42 | mobilenetv3_small | 2 | 0.939 [0.898, 0.975] | 0.981 [0.970, 0.990] | 21 | 28 | 3.832 | 590.2 |
+| ood_vineyard_seed42 | resnet18 | 0 | 0.922 [0.878, 0.960] | 0.970 [0.954, 0.983] | 6 | 13 | 1.664 | 1026.6 |
+| ood_vineyard_seed42 | resnet18 | 1 | 0.985 [0.962, 0.999] | 0.992 [0.985, 0.998] | 10 | 17 | 2.244 | 1025.4 |
+| ood_vineyard_seed42 | resnet18 | 2 | 0.972 [0.942, 0.997] | 0.990 [0.981, 0.998] | 12 | 19 | 2.491 | 1025.2 |
+| ood_vineyard_seed42 | simple_cnn | 0 | 0.946 [0.909, 0.980] | 0.981 [0.970, 0.992] | 35 | 47 | 5.96 | 587.9 |
+| ood_vineyard_seed42 | simple_cnn | 1 | 0.950 [0.915, 0.983] | 0.987 [0.977, 0.996] | 47 | 59 | 7.335 | 587.9 |
+| ood_vineyard_seed42 | simple_cnn | 2 | 0.945 [0.910, 0.977] | 0.975 [0.962, 0.987] | 35 | 47 | 5.744 | 587.9 |

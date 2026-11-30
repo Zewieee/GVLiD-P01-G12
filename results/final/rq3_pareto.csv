@@ -1,0 +1,5 @@
+model,f1_iid,f1_iid_sd,peak_train_mem_MB,params_M,GMACs,latency_ms,throughput_bs64,f1_ood,f1_ood_sd,pareto_IID_params_M,pareto_IID_GMACs,pareto_IID_latency_ms,pareto_IID_peak_train_mem_MB,pareto_IID_throughput,pareto_OOD_params_M,pareto_OOD_GMACs,pareto_OOD_latency_ms,pareto_OOD_peak_train_mem_MB,pareto_OOD_throughput
+resnet18,0.9812,0.004,1026.6,11.179,1.8136,3.203,1023.8,0.9598,0.0332,True,True,True,True,True,True,True,True,True,True
+convnext_tiny,0.9664,0.0431,4461.0,27.823,4.4548,6.126,241.0,0.9616,0.0169,False,False,False,False,False,True,True,True,True,True
+simple_cnn,0.95,0.0287,588.6,1.174,0.6467,1.093,2474.2,0.9472,0.0028,True,True,True,True,True,True,True,True,True,True
+mobilenetv3_small,0.9426,0.0068,591.2,1.522,0.0555,5.07,4179.4,0.9454,0.01,False,True,False,False,True,False,True,False,False,True

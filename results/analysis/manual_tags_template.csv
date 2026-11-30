@@ -1,0 +1,7 @@
+sample_id,models_wrong,label,hand_visible,framing,sky_visible,soil_visible,grey_board,blur,note,tag_source
+black_rot665,3,black_rot,,,,,,,,student
+esca770,2,esca,,,,,,,,student
+leaf_blight161,2,leaf_blight,,,,,,,,student
+healthy537,0,healthy,,,,,,,,student
+healthy631,0,healthy,,,,,,,,student
+leaf_blight127,0,leaf_blight,,,,,,,,student

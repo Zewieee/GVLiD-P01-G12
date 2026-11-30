@@ -1,0 +1,5 @@
+inherit: base.yaml
+model:
+  name: resnet18
+  timm_id: resnet18.tv_in1k          # original torchvision ImageNet-1k weights (He et al., 2016), hub: timm/resnet18.tv_in1k
+  pretrained: true

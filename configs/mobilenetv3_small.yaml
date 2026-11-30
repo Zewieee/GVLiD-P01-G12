@@ -1,0 +1,5 @@
+inherit: base.yaml
+model:
+  name: mobilenetv3_small
+  timm_id: mobilenetv3_small_100.lamb_in1k   # hub: timm/mobilenetv3_small_100.lamb_in1k
+  pretrained: true

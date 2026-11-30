@@ -1,0 +1,3 @@
+# Only what Colab lacks or must be pinned. Never add torch/torchvision here: Colab ships them with CUDA.
+timm==1.0.30
+pyyaml

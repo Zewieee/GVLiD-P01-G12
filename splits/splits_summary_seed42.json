@@ -1,0 +1,112 @@
+{
+  "seed": 42,
+  "ratios": [
+    0.7,
+    0.15,
+    0.15
+  ],
+  "manifest": "data\\audit\\manifest.csv",
+  "group_split": {
+    "file": "splits\\iid_group_seed42.csv",
+    "used_files": {
+      "train": {
+        "healthy": 762,
+        "black_rot": 68,
+        "esca": 495,
+        "leaf_blight": 105,
+        "total": 1430
+      },
+      "val": {
+        "healthy": 164,
+        "black_rot": 14,
+        "esca": 106,
+        "leaf_blight": 23,
+        "total": 307
+      },
+      "test": {
+        "healthy": 164,
+        "black_rot": 14,
+        "esca": 106,
+        "leaf_blight": 23,
+        "total": 307
+      },
+      "conflict": {
+        "healthy": 1,
+        "black_rot": 24,
+        "esca": 181,
+        "leaf_blight": 366,
+        "total": 572
+      }
+    },
+    "all_files": {
+      "train": {
+        "healthy": 773,
+        "black_rot": 561,
+        "esca": 495,
+        "leaf_blight": 210,
+        "total": 2039
+      },
+      "val": {
+        "healthy": 167,
+        "black_rot": 112,
+        "esca": 106,
+        "leaf_blight": 46,
+        "total": 431
+      },
+      "test": {
+        "healthy": 168,
+        "black_rot": 111,
+        "esca": 106,
+        "leaf_blight": 50,
+        "total": 435
+      },
+      "conflict": {
+        "healthy": 1,
+        "black_rot": 24,
+        "esca": 181,
+        "leaf_blight": 366,
+        "total": 572
+      }
+    }
+  },
+  "naive_split": {
+    "file": "splits\\iid_naive_seed42.csv",
+    "files": {
+      "train": {
+        "healthy": 775,
+        "black_rot": 566,
+        "esca": 622,
+        "leaf_blight": 470,
+        "total": 2433
+      },
+      "val": {
+        "healthy": 167,
+        "black_rot": 121,
+        "esca": 133,
+        "leaf_blight": 101,
+        "total": 522
+      },
+      "test": {
+        "healthy": 167,
+        "black_rot": 121,
+        "esca": 133,
+        "leaf_blight": 101,
+        "total": 522
+      }
+    },
+    "pct_heldout_with_copy_in_train": {
+      "test": {
+        "leak_exact": 35.6,
+        "leak_group": 43.9,
+        "leak_same_label": 35.6,
+        "leak_other_label": 14.0
+      },
+      "val": {
+        "leak_exact": 37.4,
+        "leak_group": 43.9,
+        "leak_same_label": 37.4,
+        "leak_other_label": 11.3
+      }
+    }
+  }
+}

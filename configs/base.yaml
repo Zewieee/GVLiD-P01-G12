@@ -1,0 +1,26 @@
+# Shared protocol for every model (same split rows, input, augmentation, loss, budget, selection rule).
+data:
+  manifest: data/audit/manifest.csv
+  image_size: 224          # brief: inputs resized to 224 x 224
+  num_workers: 2           # Colab has 2 vCPUs
+augment:                   # train only; eval = resize to 224 + ImageNet normalisation
+  rrc_scale: [0.6, 1.0]
+  rrc_ratio: [0.9, 1.1]
+  hflip: 0.5
+  rotation: 15
+  brightness: 0.2
+  contrast: 0.2            # no hue/saturation jitter: lesion colour is diagnostic
+train:
+  epochs: 30
+  patience: 7              # early stopping on validation macro-F1
+  batch_size: 64
+  lr: 3.0e-4
+  weight_decay: 0.05
+  warmup_epochs: 2
+  grad_clip: 1.0
+  amp: true                # float16 autocast on the T4 (no bf16 support)
+  channels_last: true
+  class_weighting: inverse_frequency   # w_c = N / (K * n_c) from the training rows
+eval:
+  bootstrap: 2000          # stratified bootstrap resamples for 95% intervals
+  save_checkpoint: true    # best.pt (keep on Drive, never in git)

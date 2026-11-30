@@ -1,0 +1,11 @@
+data/DNN*/
+data/cache*/
+runs/
+*.pt
+__pycache__/
+.venv/
+dist/
+CODE_VERSION
+smoke/
+data/mendeley/
+incoming/

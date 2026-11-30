@@ -1,0 +1,17 @@
+model,true,pred_healthy,pred_black_rot,pred_esca,pred_leaf_blight
+simple_cnn,healthy,782,0,6,1
+simple_cnn,black_rot,0,70,1,1
+simple_cnn,esca,2,6,599,2
+simple_cnn,leaf_blight,0,11,0,97
+mobilenetv3_small,healthy,789,0,0,0
+mobilenetv3_small,black_rot,0,63,1,8
+mobilenetv3_small,esca,5,0,602,2
+mobilenetv3_small,leaf_blight,0,8,1,99
+resnet18,healthy,778,2,9,0
+resnet18,black_rot,0,71,0,1
+resnet18,esca,1,0,607,1
+resnet18,leaf_blight,0,10,1,97
+convnext_tiny,healthy,787,1,1,0
+convnext_tiny,black_rot,0,69,0,3
+convnext_tiny,esca,6,0,603,0
+convnext_tiny,leaf_blight,0,9,0,99

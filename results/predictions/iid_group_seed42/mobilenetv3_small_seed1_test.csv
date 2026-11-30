@@ -1,0 +1,308 @@
+sample_id,true_label,pred_label,prob_healthy,prob_black_rot,prob_esca,prob_leaf_blight,domain_device,domain_lighting
+black_rot013,black_rot,black_rot,7.991177e-06,0.999972,4.8969937e-08,2.0027837e-05,Xiaomi M2101K6I,Natural sunlight
+black_rot113,black_rot,black_rot,8.5754015e-10,1.0,2.330688e-10,4.279704e-08,samsung SM-A037F,Partly cloudy
+black_rot163,black_rot,black_rot,7.365832e-08,0.9999994,5.8487855e-09,4.3754318e-07,samsung SM-A037F,Natural sunlight
+black_rot169,black_rot,black_rot,9.4473904e-07,0.99971324,1.446742e-10,0.00028573576,samsung SM-A037F,Partly cloudy
+black_rot195,black_rot,black_rot,1.442523e-06,0.9981504,2.2298636e-06,0.0018458414,samsung SM-A037F,Overcast
+black_rot385,black_rot,black_rot,6.658715e-07,0.9999988,3.4517786e-09,4.6832756e-07,samsung SM-A037F,Overcast
+black_rot389,black_rot,black_rot,7.069158e-08,0.9999043,2.2864133e-07,9.5354575e-05,samsung SM-A037F,Overcast
+black_rot423,black_rot,esca,0.096599355,0.18606806,0.57875437,0.1385782,samsung SM-A037F,Overcast
+black_rot491,black_rot,black_rot,3.6882342e-10,1.0,5.499797e-09,1.1903989e-10,samsung SM-A037F,Overcast
+black_rot579,black_rot,black_rot,3.344584e-11,1.0,5.219263e-13,1.6141793e-11,samsung SM-A037F,Natural sunlight
+black_rot665,black_rot,leaf_blight,5.7339508e-11,2.1678773e-11,1.9252498e-08,1.0,samsung SM-A037F,Natural sunlight
+black_rot705,black_rot,black_rot,1.0209432e-05,0.9999889,8.5321506e-07,2.3447082e-09,samsung SM-A037F,Natural sunlight
+black_rot709,black_rot,black_rot,1.2591176e-09,0.9993331,2.012665e-07,0.00066670217,samsung SM-A037F,Overcast
+black_rot759,black_rot,black_rot,5.3962525e-12,0.99999607,6.862613e-11,3.9054835e-06,samsung SM-A037F,Natural sunlight
+esca006,esca,esca,1.1680863e-19,5.8330937e-27,1.0,6.655555e-20,no_exif,Overcast
+esca010,esca,esca,5.840064e-19,1.4788238e-22,1.0,6.4741e-22,no_exif,Partly cloudy
+esca028,esca,esca,1.1135978e-25,8.7460597e-35,1.0,2.3910396e-35,no_exif,Partly cloudy
+esca053,esca,esca,2.7110212e-31,3.76e-43,1.0,1.022e-42,no_exif,Natural sunlight
+esca058,esca,esca,3.480457e-19,1.697527e-27,1.0,1.1307968e-27,no_exif,Natural sunlight
+esca062,esca,esca,2.34762e-40,0.0,1.0,0.0,no_exif,Partly cloudy
+esca069,esca,esca,2.4389267e-33,0.0,1.0,1e-45,no_exif,Natural sunlight
+esca086,esca,esca,8.052338e-26,3.0044127e-23,1.0,2.2233216e-25,no_exif,Partly cloudy
+esca093,esca,esca,9.698363e-23,1.9538417e-27,1.0,7.489841e-27,no_exif,Overcast
+esca132,esca,esca,1.4526041e-11,1.6016176e-11,1.0,2.5474974e-16,no_exif,Natural sunlight
+esca138,esca,esca,1.5563243e-20,1.3921502e-21,1.0,6.103835e-24,no_exif,Overcast
+esca151,esca,esca,1.4176071e-19,1.2419373e-27,1.0,2.103742e-29,no_exif,Overcast
+esca156,esca,esca,1.2467981e-27,8.709361e-37,1.0,1.1328e-41,no_exif,Overcast
+esca187,esca,esca,5.360594e-27,2.125365e-39,1.0,1.1e-44,no_exif,Overcast
+esca198,esca,esca,9.973289e-32,2.740522e-37,1.0,1.5e-44,no_exif,Overcast
+esca208,esca,esca,4.9e-44,0.0,1.0,0.0,no_exif,Partly cloudy
+esca214,esca,esca,9.651904e-29,1.7268567e-30,1.0,1.0654882e-33,no_exif,Natural sunlight
+esca253,esca,esca,4.346505e-22,1.2471704e-25,1.0,2.5050089e-24,no_exif,Overcast
+esca273,esca,esca,8.654494e-27,4.0672954e-35,1.0,3.7774834e-33,no_exif,Overcast
+esca292,esca,esca,1.0780344e-20,7.0870056e-31,1.0,9.229294e-28,no_exif,Partly cloudy
+esca298,esca,esca,1.6443405e-26,1.232e-42,1.0,1.294531e-37,no_exif,Overcast
+esca309,esca,esca,4.6848654e-17,1.9959749e-28,1.0,7.683594e-26,no_exif,Natural sunlight
+esca311,esca,esca,2.0310421e-16,1.1882682e-22,1.0,6.7218723e-19,no_exif,Overcast
+esca315,esca,esca,8.657079e-25,1.102282e-28,1.0,7.3892404e-26,no_exif,Overcast
+esca326,esca,esca,5.4687033e-11,7.33274e-12,1.0,1.3480934e-14,no_exif,Natural sunlight
+esca328,esca,esca,9.588237e-21,1.1338535e-22,1.0,7.960901e-24,no_exif,Natural sunlight
+esca333,esca,esca,9.628638e-19,3.75705e-17,1.0,3.4136484e-18,no_exif,Partly cloudy
+esca339,esca,esca,3.8658615e-22,1.2528152e-34,1.0,3.60993e-36,no_exif,Overcast
+esca341,esca,esca,7.564471e-26,1.6878616e-26,1.0,4.8634965e-28,no_exif,Natural sunlight
+esca342,esca,esca,1.2883136e-30,7.7416e-41,1.0,0.0,no_exif,Partly cloudy
+esca349,esca,esca,2.8275156e-37,1.155542e-39,1.0,5e-44,no_exif,Overcast
+esca351,esca,esca,1.1719434e-10,3.0080029e-15,1.0,4.079457e-15,no_exif,Overcast
+esca355,esca,esca,1.4341813e-18,6.589892e-21,1.0,6.0092036e-24,no_exif,Natural sunlight
+esca367,esca,esca,3.66459e-40,0.0,1.0,0.0,no_exif,Natural sunlight
+esca376,esca,esca,2.758651e-19,4.5223494e-18,1.0,4.2305283e-20,no_exif,Natural sunlight
+esca391,esca,esca,1.0280535e-24,8.6597716e-36,1.0,4.2027267e-38,no_exif,Natural sunlight
+esca397,esca,esca,4.515547e-15,1.5363376e-15,1.0,9.149159e-21,no_exif,Partly cloudy
+esca431,esca,esca,4.2630724e-21,2.603242e-28,1.0,9.442521e-32,no_exif,Partly cloudy
+esca445,esca,esca,2.4561603e-12,2.9854857e-13,1.0,5.889384e-15,no_exif,Natural sunlight
+esca456,esca,esca,6.387142e-21,2.151676e-22,1.0,1.044243e-24,no_exif,Natural sunlight
+esca466,esca,esca,3.0609268e-29,2.9801796e-38,1.0,1.927e-41,no_exif,Natural sunlight
+esca480,esca,esca,1.438094e-39,0.0,1.0,0.0,no_exif,Overcast
+esca498,esca,esca,9.490805e-24,6.9771317e-31,1.0,7.630727e-33,no_exif,Partly cloudy
+esca505,esca,esca,2.4823164e-13,3.1589945e-14,1.0,3.1016347e-19,no_exif,Partly cloudy
+esca507,esca,esca,1.0825331e-15,4.831415e-20,1.0,1.2019164e-24,no_exif,Partly cloudy
+esca513,esca,esca,1.7440635e-29,2.779492e-34,1.0,6.715938e-38,no_exif,Partly cloudy
+esca514,esca,esca,1.0200532e-24,1.8937282e-27,1.0,3.2632478e-32,no_exif,Partly cloudy
+esca515,esca,esca,7.116868e-29,2.1368712e-29,1.0,3.7033146e-35,no_exif,Partly cloudy
+esca520,esca,esca,2.2020713e-37,1.418e-42,1.0,1.04e-43,no_exif,Partly cloudy
+esca522,esca,esca,2.8849695e-20,1.9287499e-22,1.0,1.3971817e-23,no_exif,Partly cloudy
+esca527,esca,esca,1.0667481e-12,6.0290467e-15,1.0,1.983993e-16,no_exif,Overcast
+esca534,esca,esca,4.629594e-18,2.8789106e-21,1.0,2.6834397e-21,no_exif,Natural sunlight
+esca538,esca,esca,5.833021e-14,1.04989615e-14,1.0,4.315256e-18,no_exif,Overcast
+esca542,esca,esca,2.1568752e-32,2.35e-43,1.0,2.61897e-40,no_exif,Natural sunlight
+esca549,esca,esca,1.1768963e-21,1.0339406e-25,1.0,4.8430894e-30,no_exif,Natural sunlight
+esca553,esca,esca,3.2908062e-28,1.2633953e-30,1.0,6.2280174e-33,no_exif,Partly cloudy
+esca575,esca,esca,2.1332523e-24,2.3982e-41,1.0,7.762569e-36,no_exif,Overcast
+esca578,esca,esca,4.263019e-08,1.2015425e-13,1.0,2.9171977e-11,no_exif,Natural sunlight
+esca595,esca,esca,8.461589e-21,5.147687e-27,1.0,1.1372722e-28,no_exif,Natural sunlight
+esca600,esca,esca,9.662656e-15,6.534706e-25,1.0,2.248858e-27,no_exif,Overcast
+esca601,esca,esca,1.1794686e-26,9.9e-43,1.0,2.0686546e-37,no_exif,Partly cloudy
+esca614,esca,esca,1.594679e-27,1.4708611e-32,1.0,2.663385e-32,no_exif,Overcast
+esca616,esca,esca,1.4102436e-13,6.0854867e-18,1.0,3.2154945e-13,no_exif,Partly cloudy
+esca642,esca,esca,3.12223e-27,1.5502761e-33,1.0,8.1351025e-36,no_exif,Partly cloudy
+esca654,esca,esca,4.1724598e-21,8.438777e-26,1.0,5.5576048e-24,no_exif,Overcast
+esca661,esca,esca,7.029667e-20,6.524877e-22,1.0,9.366125e-21,no_exif,Overcast
+esca663,esca,esca,8.385615e-16,1.21973555e-17,1.0,1.4797071e-18,no_exif,Natural sunlight
+esca667,esca,esca,3.0516872e-10,1.8091674e-19,1.0,2.3831107e-18,no_exif,Partly cloudy
+esca670,esca,esca,1.03735477e-16,1.3200469e-24,1.0,1.5021118e-22,no_exif,Partly cloudy
+esca674,esca,esca,4.2765108e-13,2.3014722e-16,1.0,3.13254e-18,no_exif,Natural sunlight
+esca695,esca,esca,4.0513882e-22,3.6185627e-20,1.0,1.2995815e-24,no_exif,Natural sunlight
+esca714,esca,esca,1.2508839e-05,2.1542201e-14,0.9999875,3.5925023e-16,no_exif,Overcast
+esca721,esca,esca,7.327269e-17,9.007314e-21,1.0,3.4456047e-21,no_exif,Partly cloudy
+esca729,esca,esca,8.727582e-23,1.4376468e-28,1.0,9.086207e-28,no_exif,Partly cloudy
+esca731,esca,esca,1.1230163e-34,0.0,1.0,0.0,no_exif,Overcast
+esca732,esca,esca,6.209296e-27,1.391752e-36,1.0,9.296128e-32,no_exif,Natural sunlight
+esca739,esca,esca,7.4741104e-28,1.1230163e-34,1.0,8.97231e-34,no_exif,Natural sunlight
+esca741,esca,esca,3.0517255e-23,5.7271783e-32,1.0,2.2113501e-35,no_exif,Natural sunlight
+esca749,esca,esca,2.2892363e-19,2.0476085e-27,1.0,1.594679e-27,no_exif,Natural sunlight
+esca750,esca,esca,1.2024547e-21,2.2911597e-33,1.0,4.35961e-28,no_exif,Partly cloudy
+esca755,esca,esca,7.130693e-16,2.651385e-23,1.0,3.5347386e-20,no_exif,Overcast
+esca770,esca,esca,0.0034564096,4.3497328e-20,0.9965436,3.0974194e-18,no_exif,Partly cloudy
+esca787,esca,esca,3.0848953e-16,5.815559e-21,1.0,6.1461233e-17,no_exif,Overcast
+esca794,esca,esca,2.9873062e-22,8.8570846e-29,1.0,4.118927e-29,no_exif,Natural sunlight
+esca800,esca,esca,1.4600503e-16,2.4455196e-28,1.0,1.4119464e-18,no_exif,Overcast
+esca801,esca,esca,1.8305161e-32,4.8708226e-31,1.0,2.7134844e-38,no_exif,Overcast
+esca808,esca,esca,3.875203e-32,2.7363998e-34,1.0,4.0042377e-35,no_exif,Natural sunlight
+esca809,esca,esca,2.5444568e-24,3.1419849e-24,1.0,6.651582e-24,no_exif,Natural sunlight
+esca814,esca,esca,4.5661047e-32,3.678e-42,1.0,0.0,no_exif,Overcast
+esca821,esca,esca,1.6149225e-21,1.2245247e-30,1.0,3.5379503e-27,no_exif,Partly cloudy
+esca824,esca,esca,2.863409e-31,4.872e-42,1.0,0.0,no_exif,Partly cloudy
+esca825,esca,esca,2.0779656e-20,1.1882682e-22,1.0,2.670585e-27,no_exif,Partly cloudy
+esca827,esca,esca,8.9762174e-18,1.1039425e-31,1.0,6.92697e-27,no_exif,Overcast
+esca831,esca,esca,5.1275543e-14,6.599819e-24,1.0,5.6366333e-21,no_exif,Overcast
+esca836,esca,healthy,0.9996049,4.3775025e-11,0.0003951154,3.299342e-08,no_exif,Partly cloudy
+esca849,esca,esca,9.230557e-14,6.12399e-15,1.0,5.782447e-20,no_exif,Natural sunlight
+esca853,esca,esca,2.5429064e-15,8.63374e-30,1.0,9.522264e-28,no_exif,Partly cloudy
+esca856,esca,esca,1.403069e-21,1.5089105e-31,1.0,4.0428793e-23,no_exif,Partly cloudy
+esca865,esca,esca,3.178982e-11,5.692798e-20,1.0,1.9591233e-22,no_exif,Overcast
+esca867,esca,esca,2.1842552e-26,1.0946977e-35,1.0,1.4376468e-28,no_exif,Overcast
+esca869,esca,esca,1.7216657e-24,1.0976569e-30,1.0,5.236628e-30,no_exif,Partly cloudy
+esca871,esca,esca,3.825436e-27,4.9267672e-33,1.0,5.0755138e-30,no_exif,Overcast
+esca872,esca,esca,1.8559685e-18,1.4476072e-21,1.0,5.2649775e-20,no_exif,Overcast
+esca873,esca,esca,2.254937e-22,4.8358044e-27,1.0,1.6149225e-21,no_exif,Partly cloudy
+esca878,esca,esca,1.0021296e-25,4.0660305e-24,1.0,1.3582779e-29,no_exif,Partly cloudy
+esca880,esca,esca,1.5975383e-15,6.025448e-19,1.0,5.898256e-18,no_exif,Natural sunlight
+healthy002,healthy,healthy,1.0,4.3256834e-28,5.4190794e-23,8.476972e-35,no_exif,Overcast
+healthy005,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy007,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy009,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy026,healthy,healthy,1.0,3.01e-43,0.0,0.0,no_exif,Overcast
+healthy027,healthy,healthy,1.0,1.7e-43,3.20882e-40,0.0,no_exif,Overcast
+healthy029,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy035,healthy,healthy,1.0,0.0,8.16e-42,0.0,no_exif,Partly cloudy
+healthy041,healthy,healthy,1.0,7.6e-44,1.02467e-33,0.0,no_exif,Natural sunlight
+healthy048,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy049,healthy,healthy,1.0,1.2886982e-28,3.5817926e-23,1.5789461e-28,no_exif,Natural sunlight
+healthy057,healthy,healthy,1.0,3.75149e-40,1.9828334e-33,0.0,no_exif,Natural sunlight
+healthy062,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy068,healthy,healthy,1.0,0.0,7.6e-44,0.0,no_exif,Overcast
+healthy076,healthy,healthy,1.0,2.2726227e-22,1.7221798e-22,2.633142e-30,no_exif,Natural sunlight
+healthy079,healthy,healthy,1.0,1.1818701e-32,4.9119572e-27,1.2509308e-31,no_exif,Natural sunlight
+healthy087,healthy,healthy,1.0,1.79998e-40,1.164604e-39,0.0,no_exif,Overcast
+healthy091,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy094,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy1007,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy1009,healthy,healthy,1.0,2.38e-43,6.023724e-34,0.0,no_exif,Natural sunlight
+healthy1010,healthy,healthy,1.0,1.0039264e-13,1.2142399e-08,7.4987903e-19,no_exif,Overcast
+healthy1012,healthy,healthy,1.0,5.9267947e-38,6.355e-42,0.0,no_exif,Natural sunlight
+healthy1017,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy1024,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy1034,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy1036,healthy,healthy,1.0,6e-45,4e-45,0.0,no_exif,Partly cloudy
+healthy1037,healthy,healthy,1.0,0.0,3.6568e-41,0.0,no_exif,Overcast
+healthy1041,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy1067,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy1086,healthy,healthy,0.9999982,2.9845892e-15,1.7950629e-06,2.8138954e-17,no_exif,Partly cloudy
+healthy1104,healthy,healthy,1.0,0.0,6e-45,0.0,no_exif,Natural sunlight
+healthy114,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy116,healthy,healthy,1.0,0.0,3.073e-42,0.0,no_exif,Partly cloudy
+healthy119,healthy,healthy,1.0,3.349e-42,1e-43,0.0,no_exif,Natural sunlight
+healthy120,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy124,healthy,healthy,1.0,6.754396e-39,3.412672e-33,5.5e-44,no_exif,Overcast
+healthy130,healthy,healthy,1.0,5.63165e-40,1.3691354e-28,7.71e-43,no_exif,Natural sunlight
+healthy134,healthy,healthy,1.0,5.4191466e-36,6.912422e-28,1.2041013e-38,no_exif,Natural sunlight
+healthy140,healthy,healthy,1.0,7e-45,1.4e-44,0.0,no_exif,Natural sunlight
+healthy150,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy168,healthy,healthy,1.0,4.4282638e-28,1.8818216e-30,3.7088934e-38,no_exif,Overcast
+healthy173,healthy,healthy,1.0,0.0,1.3349e-41,0.0,no_exif,Natural sunlight
+healthy180,healthy,healthy,1.0,4.148754e-33,4.2920206e-28,8.99936e-40,no_exif,Overcast
+healthy191,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy194,healthy,healthy,1.0,3.8e-44,4e-45,0.0,no_exif,Partly cloudy
+healthy206,healthy,healthy,1.0,2.3674499e-36,4.0489697e-26,1.8103e-41,no_exif,Partly cloudy
+healthy211,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy213,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy217,healthy,healthy,1.0,1.5832143e-23,6.346984e-24,1.749322e-35,no_exif,Partly cloudy
+healthy228,healthy,healthy,1.0,1.3e-44,4.229318e-35,0.0,no_exif,Partly cloudy
+healthy237,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy241,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy254,healthy,healthy,1.0,0.0,2.4185021e-37,0.0,no_exif,Overcast
+healthy256,healthy,healthy,1.0,0.0,4.507e-42,0.0,no_exif,Natural sunlight
+healthy260,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy268,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy283,healthy,healthy,1.0,8.147357e-39,1.4792838e-33,1.39e-43,no_exif,Partly cloudy
+healthy301,healthy,healthy,1.0,0.0,3e-45,0.0,no_exif,Natural sunlight
+healthy316,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy326,healthy,healthy,1.0,0.0,1e-45,0.0,no_exif,Overcast
+healthy328,healthy,healthy,1.0,1.08e-43,2.815651e-39,0.0,no_exif,Natural sunlight
+healthy332,healthy,healthy,1.0,1.199392e-25,1.1252971e-20,1.9212543e-35,no_exif,Overcast
+healthy334,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy337,healthy,healthy,1.0,1.6965136e-31,2.0537822e-33,1.7546e-41,no_exif,Partly cloudy
+healthy359,healthy,healthy,1.0,7.762569e-36,1.6929506e-32,9.8e-44,no_exif,Overcast
+healthy361,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy365,healthy,healthy,1.0,7.072121e-32,1.0173032e-29,1.013955e-38,no_exif,Partly cloudy
+healthy376,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy394,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy395,healthy,healthy,1.0,4.7751865e-33,2.776969e-27,4.563379e-36,no_exif,Partly cloudy
+healthy402,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy407,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy409,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy415,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy417,healthy,healthy,1.0,0.0,1.43593085e-36,0.0,no_exif,Natural sunlight
+healthy423,healthy,healthy,1.0,3.7446845e-26,5.3158516e-21,2.5628826e-28,no_exif,Partly cloudy
+healthy425,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy428,healthy,healthy,1.0,3.6822285e-34,1.251678e-27,4.4805e-41,no_exif,Natural sunlight
+healthy434,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy437,healthy,healthy,1.0,7.2922586e-36,6.597849e-26,6.7261e-41,no_exif,Overcast
+healthy439,healthy,healthy,1.0,6.3623205e-34,3.3166165e-28,1.230067e-39,no_exif,Natural sunlight
+healthy441,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy445,healthy,healthy,1.0,7.546e-42,1.8925979e-31,1.5e-44,no_exif,Overcast
+healthy450,healthy,healthy,1.0,1e-45,0.0,0.0,no_exif,Overcast
+healthy465,healthy,healthy,1.0,5.73e-43,3.0225573e-35,4e-45,no_exif,Partly cloudy
+healthy473,healthy,healthy,1.0,1.8097302e-30,4.2229564e-32,8.9106e-41,no_exif,Partly cloudy
+healthy486,healthy,healthy,1.0,3.3901608e-25,4.0471062e-16,6.4333944e-25,no_exif,Partly cloudy
+healthy496,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy498,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy499,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy505,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy515,healthy,healthy,1.0,1.4174903e-31,2.3624483e-24,2.6522098e-34,no_exif,Partly cloudy
+healthy516,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy517,healthy,healthy,1.0,2.0482455e-38,2.1816482e-34,1e-45,no_exif,Overcast
+healthy526,healthy,healthy,1.0,2.3245e-41,1.350964e-39,0.0,no_exif,Overcast
+healthy531,healthy,healthy,1.0,4.103041e-14,3.2271161e-15,2.8832474e-24,no_exif,Partly cloudy
+healthy537,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy538,healthy,healthy,1.0,8.73812e-28,1.2464259e-29,1.378021e-37,no_exif,Overcast
+healthy546,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy554,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy556,healthy,healthy,1.0,2.307751e-37,4.0782902e-30,4.7695e-41,no_exif,Natural sunlight
+healthy558,healthy,healthy,1.0,1.8880357e-21,5.6027964e-09,9.548004e-23,no_exif,Overcast
+healthy564,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy574,healthy,healthy,1.0,2.2146813e-38,3.5969298e-34,1.3e-43,no_exif,Natural sunlight
+healthy584,healthy,healthy,1.0,7.3871e-41,3.8002495e-32,1e-45,no_exif,Partly cloudy
+healthy591,healthy,healthy,1.0,9.57977e-40,2.0062063e-33,2.69e-42,no_exif,Overcast
+healthy602,healthy,healthy,1.0,1.3485127e-25,6.0854867e-18,2.0219412e-33,no_exif,Partly cloudy
+healthy606,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy607,healthy,healthy,1.0,1.8255813e-37,6.715938e-38,0.0,no_exif,Natural sunlight
+healthy611,healthy,healthy,1.0,3.07e-43,5.2824943e-37,3e-45,no_exif,Partly cloudy
+healthy616,healthy,healthy,1.0,0.0,1.3416521e-33,0.0,no_exif,Natural sunlight
+healthy618,healthy,healthy,1.0,2.8711492e-26,4.998255e-15,7.0678994e-36,no_exif,Natural sunlight
+healthy624,healthy,healthy,1.0,1.2274531e-14,1.2130546e-08,5.5558764e-13,no_exif,Partly cloudy
+healthy630,healthy,healthy,1.0,6.3186e-41,6.5093105e-38,1.78e-43,no_exif,Natural sunlight
+healthy631,healthy,healthy,1.0,6.5544084e-31,1.2330085e-23,1.3054634e-33,no_exif,Overcast
+healthy633,healthy,healthy,1.0,1.1e-44,1.1688e-41,1.022e-42,no_exif,Overcast
+healthy641,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy644,healthy,healthy,1.0,4.8212682e-21,3.4788554e-09,9.3212575e-27,no_exif,Natural sunlight
+healthy656,healthy,healthy,1.0,0.0,4.817e-40,0.0,no_exif,Natural sunlight
+healthy681,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy693,healthy,healthy,1.0,5.098486e-39,2.740522e-37,0.0,no_exif,Partly cloudy
+healthy701,healthy,healthy,1.0,2.3603332e-30,1.8184413e-24,2.1614146e-31,no_exif,Natural sunlight
+healthy712,healthy,healthy,1.0,7.6698424e-38,6.560364e-38,0.0,no_exif,Natural sunlight
+healthy713,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy714,healthy,healthy,1.0,0.0,2.7e-44,0.0,no_exif,Overcast
+healthy720,healthy,healthy,1.0,1.100624e-25,6.572576e-19,4.8430894e-30,no_exif,Overcast
+healthy731,healthy,healthy,1.0,0.0,1.9444818e-33,0.0,no_exif,Natural sunlight
+healthy738,healthy,healthy,1.0,6.4722474e-37,1.7704708e-33,0.0,no_exif,Partly cloudy
+healthy739,healthy,healthy,1.0,4.9400854e-28,1.192919e-22,1.9293499e-33,no_exif,Natural sunlight
+healthy744,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy746,healthy,healthy,1.0,1.7446e-40,3.3719064e-35,4e-45,no_exif,Partly cloudy
+healthy752,healthy,healthy,1.0,0.0,1.2618873e-38,0.0,no_exif,Natural sunlight
+healthy754,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy756,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy777,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy786,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy790,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy792,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy803,healthy,healthy,1.0,2.7604e-41,5.019441e-39,0.0,no_exif,Overcast
+healthy808,healthy,healthy,1.0,3.0170724e-21,3.987337e-11,6.387142e-21,no_exif,Overcast
+healthy828,healthy,healthy,1.0,1.25659e-40,2.4e-44,0.0,no_exif,Natural sunlight
+healthy829,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy845,healthy,healthy,1.0,0.0,6.063e-42,0.0,no_exif,Natural sunlight
+healthy856,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy861,healthy,healthy,1.0,0.0,2.7e-44,0.0,no_exif,Natural sunlight
+healthy874,healthy,healthy,1.0,1.206e-41,9.392e-42,0.0,no_exif,Overcast
+healthy875,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy876,healthy,healthy,1.0,2.5490827e-38,2.0754854e-28,3.60993e-36,no_exif,Overcast
+healthy900,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy918,healthy,healthy,1.0,1.9709548e-34,1.8977138e-26,5.850681e-33,no_exif,Partly cloudy
+healthy935,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy936,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy938,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy940,healthy,healthy,1.0,3.795e-42,1.328019e-36,1e-45,no_exif,Partly cloudy
+healthy948,healthy,healthy,1.0,1e-45,3e-45,0.0,no_exif,Natural sunlight
+healthy959,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy962,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy964,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy978,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+healthy979,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy984,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Overcast
+healthy988,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Partly cloudy
+healthy989,healthy,healthy,1.0,0.0,0.0,0.0,no_exif,Natural sunlight
+leaf_blight003,leaf_blight,black_rot,0.00046443834,0.96840626,2.5384303e-08,0.03112937,Xiaomi M2101K6I,Overcast
+leaf_blight015,leaf_blight,leaf_blight,8.075536e-10,6.831805e-15,6.4546383e-16,1.0,Xiaomi M2101K6I,Natural sunlight
+leaf_blight027,leaf_blight,leaf_blight,2.1419813e-13,9.465101e-16,1.2836581e-15,1.0,Xiaomi M2101K6I,Natural sunlight
+leaf_blight035,leaf_blight,leaf_blight,3.5571036e-17,4.0856022e-18,5.628155e-18,1.0,Xiaomi M2101K6I,Natural sunlight
+leaf_blight043,leaf_blight,leaf_blight,4.9772827e-17,2.7920026e-17,1.0657931e-18,1.0,Xiaomi M2101K6I,Overcast
+leaf_blight053,leaf_blight,leaf_blight,6.548377e-11,9.355469e-09,4.44554e-15,1.0,Xiaomi M2101K6I,Overcast
+leaf_blight075,leaf_blight,leaf_blight,4.2809243e-06,9.241463e-06,1.6586561e-12,0.9999865,Xiaomi M2101K6I,Natural sunlight
+leaf_blight081,leaf_blight,leaf_blight,2.7995499e-12,3.9762657e-10,1.4157631e-13,1.0,samsung SM-A037F,Partly cloudy
+leaf_blight083,leaf_blight,leaf_blight,5.65187e-16,4.561903e-12,7.6054225e-16,1.0,samsung SM-A037F,Overcast
+leaf_blight085,leaf_blight,leaf_blight,5.2083016e-14,3.0562846e-13,1.2415511e-16,1.0,samsung SM-A037F,Partly cloudy
+leaf_blight121,leaf_blight,leaf_blight,1.6797552e-19,2.2726227e-22,2.3105087e-29,1.0,samsung SM-A037F,Partly cloudy
+leaf_blight127,leaf_blight,leaf_blight,5.9106694e-17,2.7990188e-10,1.7273508e-15,1.0,samsung SM-A037F,Partly cloudy
+leaf_blight143,leaf_blight,leaf_blight,0.11793924,2.938407e-09,0.14821815,0.7338426,samsung SM-A037F,Natural sunlight
+leaf_blight161,leaf_blight,black_rot,9.7553485e-09,0.9998623,7.206129e-10,0.00013765463,samsung SM-A037F,Overcast
+leaf_blight173,leaf_blight,leaf_blight,2.145208e-16,5.096837e-15,7.114655e-18,1.0,samsung SM-A037F,Partly cloudy
+leaf_blight179,leaf_blight,leaf_blight,1.1560298e-10,1.6180595e-08,8.484462e-16,1.0,samsung SM-A037F,Overcast
+leaf_blight203,leaf_blight,leaf_blight,7.525893e-21,2.2233216e-25,5.7495225e-19,1.0,samsung SM-A037F,Natural sunlight
+leaf_blight205,leaf_blight,leaf_blight,6.032648e-11,1.4637785e-12,6.444929e-13,1.0,samsung SM-A037F,Natural sunlight
+leaf_blight227,leaf_blight,leaf_blight,2.1967359e-14,3.6131196e-17,6.515062e-19,1.0,samsung SM-A037F,Partly cloudy
+leaf_blight243,leaf_blight,leaf_blight,1.4837071e-13,3.4233872e-12,8.8039155e-17,1.0,samsung SM-A037F,Natural sunlight
+leaf_blight255,leaf_blight,leaf_blight,4.1412255e-19,9.332395e-19,5.463212e-21,1.0,samsung SM-A037F,Overcast
+leaf_blight287,leaf_blight,esca,1.5141003e-08,1.579398e-13,1.0,6.4352357e-10,samsung SM-A037F,Natural sunlight
+leaf_blight291,leaf_blight,leaf_blight,9.80085e-18,1.3011343e-16,2.152961e-18,1.0,samsung SM-A037F,Overcast

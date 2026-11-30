@@ -1,0 +1,16 @@
+split_file,split,healthy,black_rot,esca,leaf_blight,total
+"iid_group (control, frozen)",train,762,68,495,105,1430
+"iid_group (control, frozen)",val,164,14,106,23,307
+"iid_group (control, frozen)",test,164,14,106,23,307
+ood_vineyard,train,681,59,415,95,1250
+ood_vineyard,val,146,13,89,20,268
+ood_vineyard,test,263,24,203,36,526
+ood_lighting,train,583,54,404,82,1123
+ood_lighting,val,125,12,86,18,241
+ood_lighting,test,382,30,217,51,680
+iid_sizematched_vineyard,train,666,59,433,92,1250
+iid_sizematched_vineyard,val,164,14,106,23,307
+iid_sizematched_vineyard,test,164,14,106,23,307
+iid_sizematched_lighting,train,598,53,389,83,1123
+iid_sizematched_lighting,val,164,14,106,23,307
+iid_sizematched_lighting,test,164,14,106,23,307

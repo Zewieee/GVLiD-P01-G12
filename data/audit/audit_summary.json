@@ -1,0 +1,340 @@
+{
+  "generated_utc": "2026-10-23T03:13:51+00:00",
+  "class_root": "C:\\Users\\gamin\\AppData\\Roaming\\Claude\\scratch-workspaces\\d382a266-6e3f-4cab-92ef-769827af1082\\a678fa02-94c6-4f1c-b075-8388412f9318\\scratch-2026-10-23-1be954\\data\\mendeley\\DATASET",
+  "folder_to_class": {
+    "Black rot": "black_rot",
+    "esca": "esca",
+    "healthy": "healthy",
+    "leaf blight": "leaf_blight"
+  },
+  "ignored_folders": [
+    "docs"
+  ],
+  "non_image_files": [
+    "README.md",
+    "desktop.ini",
+    "docs/annotation_guidelines.md",
+    "docs/checksums.txt",
+    "docs/data_collection_protocol.md",
+    "docs/dataset_statistics.csv",
+    "docs/metadata_completeness.csv",
+    "docs/metadata_completeness.txt",
+    "docs/preprocessing_pipeline.md",
+    "license.txt",
+    "metadata.json"
+  ],
+  "n_files": 3477,
+  "n_distinct_sha256": 2409,
+  "n_redundant_exact_copies": 1068,
+  "n_exact_duplicate_groups": 446,
+  "n_files_in_exact_duplicate_groups": 1514,
+  "phash_threshold": 6,
+  "n_near_duplicate_pairs_distinct_files": 183,
+  "n_near_duplicate_pairs_cross_class": 180,
+  "n_groups": 2226,
+  "n_conflict_groups": 182,
+  "conflict_groups_by_label_set": {
+    "black_rot|leaf_blight": 1,
+    "black_rot|esca": 2,
+    "esca|healthy": 1,
+    "esca|leaf_blight": 178
+  },
+  "n_files_in_conflict_groups": 572,
+  "group_size_distribution": {
+    "1": 1779,
+    "2": 168,
+    "3": 174,
+    "4": 2,
+    "5": 4,
+    "7": 1,
+    "8": 92,
+    "9": 3,
+    "10": 1,
+    "16": 2
+  },
+  "per_class": {
+    "healthy": {
+      "files": 1109,
+      "distinct_files_sha256": 1093,
+      "groups_total": 1091,
+      "groups_without_conflict": 1090,
+      "files_in_conflict_groups": 1
+    },
+    "black_rot": {
+      "files": 808,
+      "distinct_files_sha256": 99,
+      "groups_total": 99,
+      "groups_without_conflict": 96,
+      "files_in_conflict_groups": 24
+    },
+    "esca": {
+      "files": 888,
+      "distinct_files_sha256": 888,
+      "groups_total": 888,
+      "groups_without_conflict": 707,
+      "files_in_conflict_groups": 181
+    },
+    "leaf_blight": {
+      "files": 672,
+      "distinct_files_sha256": 331,
+      "groups_total": 330,
+      "groups_without_conflict": 151,
+      "files_in_conflict_groups": 366
+    },
+    "total": {
+      "files": 3477,
+      "distinct_files_sha256": 2409,
+      "groups_total": 2226,
+      "groups_without_conflict": 2044,
+      "files_in_conflict_groups": 572
+    }
+  },
+  "image_sizes": {
+    "1080x1080": 3477
+  },
+  "image_modes": {
+    "RGB": 3477
+  },
+  "exif_orientation_values": {
+    "none": 2130,
+    "1.0": 1347
+  },
+  "exif_device_by_class": {
+    "Xiaomi M2101K6I": {
+      "black_rot": 96,
+      "esca": 0,
+      "healthy": 0,
+      "leaf_blight": 76
+    },
+    "no_exif": {
+      "black_rot": 32,
+      "esca": 888,
+      "healthy": 1109,
+      "leaf_blight": 364
+    },
+    "samsung SM-A037F": {
+      "black_rot": 680,
+      "esca": 0,
+      "healthy": 0,
+      "leaf_blight": 232
+    }
+  },
+  "dpi_by_class": {
+    "120x120": {
+      "black_rot": 16,
+      "esca": 888,
+      "healthy": 862,
+      "leaf_blight": 364
+    },
+    "72x72": {
+      "black_rot": 792,
+      "esca": 0,
+      "healthy": 247,
+      "leaf_blight": 308
+    }
+  },
+  "exif_year_by_class": {
+    "2024": {
+      "black_rot": 776,
+      "esca": 0,
+      "healthy": 0,
+      "leaf_blight": 308
+    },
+    "none": {
+      "black_rot": 32,
+      "esca": 888,
+      "healthy": 1109,
+      "leaf_blight": 364
+    }
+  },
+  "nonstandard_filenames": [
+    "Black rot/mega dataset (31) - Copy - Copy - Copy.jpg"
+  ],
+  "metadata": {
+    "path": "C:\\Users\\gamin\\AppData\\Roaming\\Claude\\scratch-workspaces\\d382a266-6e3f-4cab-92ef-769827af1082\\a678fa02-94c6-4f1c-b075-8388412f9318\\scratch-2026-10-23-1be954\\data\\mendeley\\DATASET\\metadata.json",
+    "n_records": 3477,
+    "filename_field": "meta.image_filename",
+    "matched_files": 3477,
+    "unmatched_files": 0,
+    "records_without_file": 0,
+    "duplicate_filename_records": 0,
+    "disease_field": "meta.Disease_Type",
+    "label_disagreements": 1344,
+    "health_field": "meta.Plant_Health_Status",
+    "health_disagreements": 1342,
+    "fields": {
+      "meta.Image_ID": {
+        "n_unique": 3477,
+        "top": {
+          "IMG_0001": 1,
+          "IMG_0002": 1,
+          "IMG_0003": 1,
+          "IMG_0004": 1,
+          "IMG_0005": 1,
+          "IMG_0006": 1
+        }
+      },
+      "meta.image_filename": {
+        "n_unique": 3477,
+        "top": {
+          "black rot001.jpg": 1,
+          "black rot002.jpg": 1,
+          "black rot003.jpg": 1,
+          "black rot004.jpg": 1,
+          "black rot005.jpg": 1,
+          "black rot006.jpg": 1
+        }
+      },
+      "meta.Location.Vineyard": {
+        "n_unique": 28,
+        "top": {
+          "Vineyard_24": 144,
+          "Vineyard_26": 142,
+          "Vineyard_23": 135,
+          "Vineyard_25": 134,
+          "Vineyard_12": 134,
+          "Vineyard_11": 133
+        },
+        "cramers_v_with_label": 0.095
+      },
+      "meta.Location.GPS.Latitude": {
+        "n_unique": 28,
+        "top": {
+          "18.80256": 144,
+          "18.772686": 142,
+          "18.802795": 135,
+          "18.753966": 134,
+          "18.759723": 134,
+          "18.828946": 133
+        },
+        "cramers_v_with_label": 0.095
+      },
+      "meta.Location.GPS.Longitude": {
+        "n_unique": 28,
+        "top": {
+          "73.971838": 144,
+          "74.01904": 142,
+          "74.069959": 135,
+          "74.028567": 134,
+          "74.052451": 134,
+          "74.02347": 133
+        },
+        "cramers_v_with_label": 0.095
+      },
+      "meta.Environmental_Conditions.Time_of_Capture": {
+        "n_unique": 540,
+        "top": {
+          "2023-06-15T13:50:00+05:30": 18,
+          "2023-06-15T14:51:00+05:30": 17,
+          "2023-06-15T17:20:00+05:30": 15,
+          "2023-06-15T10:15:00+05:30": 15,
+          "2023-06-15T08:32:00+05:30": 13,
+          "2023-06-15T08:31:00+05:30": 13
+        },
+        "time_range": [
+          "2023-06-15T07:30:00+05:30",
+          "2023-06-15T20:00:00+05:30"
+        ],
+        "n_distinct_dates": 1
+      },
+      "meta.Environmental_Conditions.Lighting": {
+        "n_unique": 3,
+        "top": {
+          "Natural sunlight": 1175,
+          "Overcast": 1164,
+          "Partly cloudy": 1138
+        },
+        "cramers_v_with_label": 0.029
+      },
+      "meta.Environmental_Conditions.Weather": {
+        "n_unique": 3,
+        "top": {
+          "Windy": 1176,
+          "Humid": 1160,
+          "Clear": 1141
+        },
+        "cramers_v_with_label": 0.026
+      },
+      "meta.Plant_Health_Status": {
+        "n_unique": 2,
+        "top": {
+          "Diseased": 2368,
+          "Healthy": 1109
+        },
+        "cramers_v_with_label": 0.805
+      },
+      "meta.Disease_Type": {
+        "n_unique": 4,
+        "top": {
+          "Healthy": 1109,
+          "Esca": 888,
+          "Black Rot": 809,
+          "Leaf Blight": 671
+        }
+      },
+      "meta.Device_Specifications.Device_Name": {
+        "n_unique": 1,
+        "top": {
+          "Redmi Note 10 5G": 3477
+        }
+      },
+      "meta.Device_Specifications.Sensor": {
+        "n_unique": 1,
+        "top": {
+          "Sony IMX 582 1/2rr": 3477
+        }
+      },
+      "meta.Device_Specifications.OS": {
+        "n_unique": 1,
+        "top": {
+          "Android": 3477
+        }
+      }
+    }
+  },
+  "image_stats_by_class": {
+    "healthy": {
+      "brightness_mean": 114.332,
+      "brightness_std": 16.942,
+      "saturation_mean": 0.596,
+      "saturation_std": 0.083,
+      "sharpness_mean": 1284.78,
+      "sharpness_std": 531.712
+    },
+    "black_rot": {
+      "brightness_mean": 134.584,
+      "brightness_std": 17.861,
+      "saturation_mean": 0.541,
+      "saturation_std": 0.101,
+      "sharpness_mean": 477.12,
+      "sharpness_std": 212.126
+    },
+    "esca": {
+      "brightness_mean": 117.067,
+      "brightness_std": 18.116,
+      "saturation_mean": 0.479,
+      "saturation_std": 0.15,
+      "sharpness_mean": 1079.87,
+      "sharpness_std": 599.015
+    },
+    "leaf_blight": {
+      "brightness_mean": 122.595,
+      "brightness_std": 18.672,
+      "saturation_mean": 0.515,
+      "saturation_std": 0.127,
+      "sharpness_mean": 856.021,
+      "sharpness_std": 572.746
+    }
+  },
+  "warnings": [
+    "1068 of 3477 files (30.7%) are byte-identical copies of another file. A file-level random split will leak copies into the test set.",
+    "182 duplicate groups (572 files) contain the same image under different labels: {'black_rot|leaf_blight': 1, 'black_rot|esca': 2, 'esca|healthy': 1, 'esca|leaf_blight': 178}.",
+    "Sorted folder order ['Black rot', 'esca', 'healthy', 'leaf blight'] gives classes ['black_rot', 'esca', 'healthy', 'leaf_blight'], not the brief's order ['healthy', 'black_rot', 'esca', 'leaf_blight']; never use torchvision ImageFolder's class_to_idx.",
+    "Files with non-standard names: ['Black rot/mega dataset (31) - Copy - Copy - Copy.jpg']",
+    "Camera EXIF survives only in some files ({'black_rot': 776, 'leaf_blight': 308}); devices seen: ['Xiaomi M2101K6I', 'samsung SM-A037F']. Class-correlated acquisition traces are a shortcut risk.",
+    "metadata meta.Disease_Type disagrees with the folder label for 1344 files; never use it as a label.",
+    "metadata meta.Plant_Health_Status (healthy vs diseased) disagrees with the folder label for 1342 files.",
+    "metadata fields with one value for every file: {'meta.Device_Specifications.Device_Name': 'Redmi Note 10 5G', 'meta.Device_Specifications.Sensor': 'Sony IMX 582 1/2rr', 'meta.Device_Specifications.OS': 'Android'}.",
+    "metadata field meta.Environmental_Conditions.Time_of_Capture: every timestamp falls on one date (2023-06-15T07:30:00+05:30 to 2023-06-15T20:00:00+05:30)."
+  ]
+}

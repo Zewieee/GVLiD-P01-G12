@@ -1,0 +1,10 @@
+inherit: base.yaml
+model:
+  name: simple_cnn
+  pretrained: false        # trained from scratch, as the brief requires
+train:                     # scratch training needs a higher LR and more epochs; fixed before seeing test results
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  epochs: 60
+  patience: 12
+  warmup_epochs: 3
