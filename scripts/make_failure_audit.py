@@ -23,7 +23,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 TAGS = ["framing (close-up / canopy)", "hand_visible", "sky_visible", "soil_visible", "lesion_visible",
-        "blur_or_glare", "likely_cause", "shortcut_example (yes/no)", "note", "checked_by"]
+        "blur_or_glare", "likely_cause", "shortcut_example (yes/no)", "note", "checked_by", "reviewed_by"]
 PROTOCOLS = {"IID": "iid_group_seed42", "OOD": "ood_vineyard_seed42"}
 
 

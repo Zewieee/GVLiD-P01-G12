@@ -962,11 +962,17 @@ def build(prefix: str | None) -> Path:
         n_team = n_checked - n_ai
         who_txt = ""
         if n_ai:
-            who_txt = ((" All" if n_ai == n_checked else f" {n_ai} of the") + f" {n_checked} inspected images were tagged "
-                       "by a generative AI model (Claude, Anthropic) that looked at each image, as declared in Appendix C."
-                       + (f" {n_team} were tagged or re-checked by team members." if n_team else
+            rev = au.loc[is_ai, "reviewed_by"].str.strip() if "reviewed_by" in au else pd.Series(dtype=str)
+            n_rev = int((rev != "").sum())
+            reviewers = sorted({r.split(" (")[0] for r in rev if r})
+            who_txt = ((" All" if n_ai == n_checked else f" {n_ai} of the") + f" {n_checked} inspected images were first "
+                       "tagged by a generative AI model (Claude, Anthropic) that looked at each image, as declared in "
+                       "Appendix C."
+                       + (f" {'All' if n_rev == n_ai else n_rev} of these drafts were then reviewed against the images by "
+                          f"a team member ({', '.join(reviewers)}), who kept them unchanged." if n_rev else
                           " The team did not re-tag them, so these tags form an AI-assisted audit rather than a fully "
-                          "manual one."))
+                          "manual one.")
+                       + (f" {n_team} further images were tagged by team members." if n_team else ""))
         W.p(f"The error audit lists every misclassified test image: {n_iid} distinct IID images and {n_ood} distinct OOD "
             "images (results/final/failure_audit.csv, with numbered contact sheets). For each inspected image we "
             "recorded the framing, a visible hand, sky or soil, lesion visibility, blur, the likely cause of the error "
