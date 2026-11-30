@@ -602,19 +602,21 @@ def build(prefix: str | None) -> Path:
         "one error changes the recall of black rot by about seven percentage points.")
     W.figure(RES / "figures/eda_class_distribution.png", 15, "Class distribution of GVLiD by files and by independent images.")
     W.h2("3.3  Leakage and Shortcut Risks; Split Protocol")
-    W.p(f"**Duplicates.** SHA-256 hashing found {num(A['n_distinct_sha256'])} distinct files among {num(A['n_files'])}. A "
-        f"perceptual hash {c('phash')} with Hamming distance at most {A['phash_threshold']} added "
+    W.p(f"The first risk is duplication. SHA-256 hashing found {num(A['n_distinct_sha256'])} distinct files among "
+        f"{num(A['n_files'])}. A perceptual hash {c('phash')} with Hamming distance at most {A['phash_threshold']} added "
         f"{A['n_near_duplicate_pairs_distinct_files']} near-duplicate pairs of re-saved images. Joining both relations "
-        f"gives {num(A['n_groups'])} duplicate groups. **Label conflicts.** {A['n_conflict_groups']} groups contain the same "
+        f"gives {num(A['n_groups'])} duplicate groups. Some of these groups also conflict in their labels: "
+        f"{A['n_conflict_groups']} groups contain the same "
         f"image under two class folders, {A['conflict_groups_by_label_set'].get('esca|leaf_blight', 0)} of them esca and "
         f"leaf blight. Their {A['n_files_in_conflict_groups']} files are excluded, because the correct label cannot be "
         "recovered. A random file-level split, tested at the Midterm, puts exact copies of 35.6% of the test images "
         "into training. Test images whose copy in training had the same label were all classified correctly, and those "
         "whose copy had the other label were all wrong.")
-    W.p("**Split protocol.** The IID split assigns whole duplicate groups to train, validation and test (70/15/15, "
+    W.p("To remove this leakage, the IID split assigns whole duplicate groups to train, validation and test (70/15/15, "
         "stratified by class, seed 42), keeps one file per group, and is frozen in splits/iid_group_seed42.csv. The "
         "test split of every run is predicted once, after training; model selection uses validation macro-F1 only.")
-    W.p(f"**Metadata and the OOD variable.** The metadata lists one device (Redmi Note 10 5G) for every file, all capture "
+    W.p(f"The OOD split needs an acquisition variable, and the metadata offers few usable ones. It lists one device "
+        "(Redmi Note 10 5G) for every file, all capture "
         "times on one date, and a disease field that disagrees with the folder label for 1,344 files. A device split is "
         "therefore impossible. EXIF camera tags exist only in black rot and leaf blight files, so an EXIF split would "
         "separate classes, not domains. Lighting, weather and vineyard are filled for every file. Copies of one photo, "
@@ -628,7 +630,8 @@ def build(prefix: str | None) -> Path:
         "vineyards only. A duplicate group takes the vineyard of its representative file, so no group is split across "
         "domains. The dataset has no leaf identifier, so two photographs of one leaf could still fall in different "
         "domains.")
-    W.p(f"**Shortcut risk.** A logistic regression on whole-image statistics (brightness, sharpness, colour means and "
+    W.p(f"A last risk is that the class can be read from the photograph rather than the lesion. A logistic regression "
+        "on whole-image statistics (brightness, sharpness, colour means and "
         f"spreads), which carry no lesion shape, reaches test macro-F1 {probe_all.iloc[1]} {probe_all.iloc[2]}, against 0.25 "
         "for chance. Hand-held close-ups dominate black rot and leaf blight, while healthy images mostly show canopy. "
         "These cues are tested directly in RQ4.")
@@ -686,7 +689,8 @@ def build(prefix: str | None) -> Path:
         "same model, and no run differed. Every run writes the prediction CSV required by the brief: sample_id, "
         "true_label, pred_label, four raw softmax probabilities, domain_device from EXIF and domain_lighting from the "
         "metadata.")
-    W.p("**Extension protocols.** RQ2 applies three corruptions at three severities to the IID test images before the "
+    W.p("The extensions follow the same rule of changing one factor at a time. RQ2 applies three corruptions at three "
+        "severities to the IID test images before the "
         "evaluation transform: brightness and contrast scaled by 0.8, 0.6 and 0.4; Gaussian blur with radius 1, 2 and "
         "4 pixels at 256 px; JPEG re-compression at quality 30, 15 and 5. RQ3 combines the IID and OOD macro-F1 with "
         "parameters, GMACs, batch-1 latency, batch-64 throughput and peak training memory. RQ4 builds a vegetation "
@@ -748,7 +752,7 @@ def build(prefix: str | None) -> Path:
             "RQ1 comparison (macro-F1, mean ± std over 3 seeds; IID test 307 images, OOD test 526 images). Best F1 in bold.",
             font_pt=9, bold_cells=best_cells(rows, [1, 2, 5]))
     W.figure(FIN / "figures/rq1_f1.png", 14.5, "Test macro-F1 per seed under the IID, size-matched IID and OOD protocols; bars are means.")
-    W.p(f"**Ranking.** By mean macro-F1 the IID order is "
+    W.p(f"The model ranking barely moves. By mean macro-F1 the IID order is "
         + " > ".join(NAMES[m] for m in rq1["F1_IID"].map(lambda s: float(s.split("±")[0])).sort_values(ascending=False).index)
         + " and the OOD order is "
         + " > ".join(NAMES[m] for m in rq1["F1_OOD"].map(lambda s: float(s.split("±")[0])).sort_values(ascending=False).index)
@@ -760,7 +764,7 @@ def build(prefix: str | None) -> Path:
           "evidence of a ranking change.")
     t_cls = W.next_table()
     pc = D["rq1cls"]
-    W.p(f"**Per class.** Table {t_cls} shows that healthy and esca change by less than 0.01 for every model. The changes "
+    W.p(f"Per class, Table {t_cls} shows that healthy and esca change by less than 0.01 for every model. The changes "
         "for black rot and leaf blight are larger in absolute value, but their standard deviations are of the same size. "
         "This is expected with 14 and 23 IID test images.")
     rows = []
@@ -898,32 +902,33 @@ def build(prefix: str | None) -> Path:
                 "seeds). Best value per column in bold.", font_pt=9,
                 bold_cells=best_cells(rows, [1, 2, 4, 5]) | best_cells(rows, [3, 6], higher=False))
     W.h2("5.4  Answer to the Research Questions")
-    W.p(f"**RQ1.** On GVLiD, moving from the IID split to the vineyard-disjoint split did not change macro-F1 beyond "
-        f"seed variation (ΔF1 from {d_res.min():+.3f} to {d_res.max():+.3f}, all intervals containing zero). The ranking "
-        f"stayed almost unchanged (tau = {float(tau.group(1)):.2f}). The hypothesis of a drop is not supported. With the "
-        "metadata audit, the evidence suggests that the vineyard field does not describe acquisition. The result "
-        "therefore indicates that the OOD split is close to random, not that the models are robust to real vineyard "
-        "changes.")
+    W.p(f"For RQ1, the hypothesis of a drop is not supported. On GVLiD, moving from the IID split to the "
+        f"vineyard-disjoint split did not change macro-F1 beyond seed variation (ΔF1 from {d_res.min():+.3f} to "
+        f"{d_res.max():+.3f}, all intervals containing zero), and the ranking stayed almost unchanged "
+        f"(tau = {float(tau.group(1)):.2f}). With the metadata audit, the evidence suggests that the vineyard field does not "
+        "describe acquisition. The result therefore indicates that the OOD split is close to random, not that the "
+        "models are robust to real vineyard changes.")
     for k, txt in [("RQ2", D["rq2"]), ("RQ4", D["rq4m"]), ("RQ5", D["rq5"])]:
         if txt is None:
             W.pending(f"one-sentence answer to {k} after its results exist")
     if D["rq2"] is not None:
-        W.p("**RQ2.** Partly supported. The drop grows with severity for every corruption, but only ConvNeXt-Tiny loses "
-            "markedly less than the others under brightness/contrast and blur. ResNet-18 is not more robust to blur than "
-            "the scratch CNN.")
+        W.p("The RQ2 hypothesis is partly supported. The drop grows with severity for every corruption, but only "
+            "ConvNeXt-Tiny loses markedly less than the others under brightness/contrast and blur, and ResNet-18 is not "
+            "more robust to blur than the scratch CNN.")
+    W.p(f"The RQ3 hypothesis is supported. {NAMES[best]} is the most accurate model on the IID test set while the scratch "
+        "CNN is the cheapest, and MAC counts and measured latency rank MobileNetV3-Small differently.")
     if D["rq4m"] is not None:
         mf_ = D["rq4m"].groupby(["model", "condition"]).macro_f1.mean().unstack()
-        W.p("**RQ4.** Supported in direction, with a shortcut caveat. Removing the plant costs more than removing the "
-            f"background, yet the pretrained models keep a macro-F1 of {mf_.loc[['resnet18', 'mobilenetv3_small', 'convnext_tiny'], 'plant removed'].min():.2f} "
-            f"or more without the green plant pixels. Context and framing therefore carry class information.")
+        W.p("RQ4 supports the expected direction but adds a caveat about shortcuts. Removing the plant costs more than "
+            "removing the background, yet the pretrained models keep a macro-F1 of "
+            f"{mf_.loc[['resnet18', 'mobilenetv3_small', 'convnext_tiny'], 'plant removed'].min():.2f} or more without the "
+            "green plant pixels, so context and framing carry class information.")
     if D["rq5"] is not None:
         e5_ = D["rq5"].groupby("model").mean(numeric_only=True)
-        W.p(f"**RQ5.** Supported. On an independent dataset the shared-label macro-F1 drops by "
+        W.p(f"The RQ5 hypothesis is supported. On an independent dataset the shared-label macro-F1 drops by "
             f"{e5_['dF1'].min():.2f}–{e5_['dF1'].max():.2f}, and the model ranking changes. Unlike the metadata split of "
             "RQ1, a real change of acquisition (country, cultivars, phones, photographers) comes with a drop whose size "
             "depends on the model.")
-    W.p(f"**RQ3.** Supported. {NAMES[best]} is the most accurate model on the IID test set, and the scratch CNN is the "
-        "cheapest. MAC counts and measured latency rank MobileNetV3-Small differently.")
 
     # ================================================================== 6 Error analysis
     W.h1("6  Error Analysis")
