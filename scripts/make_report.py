@@ -242,7 +242,9 @@ class R:
     def next_fig(self) -> int:
         return self.nfig + 1
 
-    def table(self, header: list[str], rows: list[list[str]], widths_cm: list[float], caption: str, bold_rows=(), font_pt=None):
+    def table(self, header: list[str], rows: list[list[str]], widths_cm: list[float], caption: str, bold_rows=(), font_pt=None,
+              bold_cells=frozenset()):
+        """Research-paper (booktabs) table: thick top and bottom rules, thin rule under the header, no vertical lines."""
         k = self.caption("Table", caption, above=True)
         t = self.doc.add_table(rows=1 + len(rows), cols=len(header))
         self._add(t._tbl)
@@ -254,8 +256,9 @@ class R:
         tblPr.append(parse_xml(f'<w:tblW {nsdecls("w")} w:type="dxa" w:w="{tw}"/>'))
         tblPr.append(parse_xml(f'<w:jc {nsdecls("w")} w:val="center"/>'))
         tblPr.append(parse_xml(
-            f'<w:tblBorders {nsdecls("w")}>' + "".join(f'<w:{s} w:val="single" w:color="auto" w:sz="4"/>' for s in
-                                                       ["top", "left", "bottom", "right", "insideH", "insideV"]) + '</w:tblBorders>'))
+            f'<w:tblBorders {nsdecls("w")}><w:top w:val="single" w:color="000000" w:sz="12"/>'
+            '<w:left w:val="nil"/><w:bottom w:val="single" w:color="000000" w:sz="12"/><w:right w:val="nil"/>'
+            '<w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders>'))
         tblPr.append(parse_xml(f'<w:tblCellMar {nsdecls("w")}><w:top w:type="dxa" w:w="30"/><w:left w:type="dxa" w:w="80"/>'
                                f'<w:bottom w:type="dxa" w:w="30"/><w:right w:type="dxa" w:w="80"/></w:tblCellMar>'))
         grid = t._tbl.tblGrid
@@ -270,8 +273,11 @@ class R:
                 cp.style = get_style(self.doc, "Table Text")
                 cp.alignment = WD_ALIGN_PARAGRAPH.LEFT if j == 0 else WD_ALIGN_PARAGRAPH.CENTER
                 run = cp.add_run(str(val))
-                if i == 0 or (i - 1) in bold_rows:
+                if i == 0 or (i - 1) in bold_rows or (i - 1, j) in bold_cells:
                     run.bold = True
+                if i == 0:  # thin rule under the header row
+                    tcPr = cell._tc.get_or_add_tcPr()
+                    tcPr.append(parse_xml(f'<w:tcBorders {nsdecls("w")}><w:bottom w:val="single" w:color="000000" w:sz="6"/></w:tcBorders>'))
                 if font_pt:
                     run.font.size = Pt(font_pt)
         return k
@@ -305,6 +311,21 @@ class R:
     def page_break(self):
         p = self.para("", "Normal")
         p.add_run().add_break(__import__("docx").enum.text.WD_BREAK.PAGE)
+
+
+def best_cells(rows: list[list[str]], cols: list[int], higher: bool = True) -> set:
+    """(row, col) of the best value in each listed column, read from the number before any '±'."""
+    out = set()
+    for j in cols:
+        vals = []
+        for i, r in enumerate(rows):
+            m = re.match(r"\s*([-+]?\d+(?:\.\d+)?)", str(r[j]).replace(",", ""))
+            if m:
+                vals.append((float(m.group(1)), i))
+        if vals:
+            target = (max if higher else min)(v for v, _ in vals)
+            out |= {(i, j) for v, i in vals if v == target}
+    return out
 
 
 def get_style(doc, name: str):
@@ -437,23 +458,24 @@ def build(prefix: str | None) -> Path:
     d_res = rq1["dF1_mean"]
     lo_all, hi_all = rq1["dF1_ci_low"].min(), rq1["dF1_ci_high"].max()
     set_text(abs_p,
-             "Grapevine leaf disease classifiers are usually evaluated on random splits of a single dataset, which can "
-             "hide how they behave when acquisition conditions change. We study GVLiD, a 3,477-image dataset with four "
-             "classes (healthy, black rot, esca, leaf blight), and ask whether macro-F1 and the ranking of four "
+             "Grapevine leaf disease classifiers are usually evaluated on a random split of one dataset. Such a split "
+             "can hide how a model behaves when acquisition conditions change. We study GVLiD, a 3,477-image dataset "
+             "with four classes (healthy, black rot, esca, leaf blight). We ask whether macro-F1 and the ranking of four "
              "convolutional models change when evaluation moves from an independent and identically distributed (IID) "
              "split to a metadata-aware out-of-distribution (OOD) split. An audit first showed that "
              f"{100 * (1 - A['n_distinct_sha256'] / A['n_files']):.1f}% of the files are exact copies and that "
-             f"{A['n_conflict_groups']} duplicate groups carry two labels, so all splits are built over "
+             f"{A['n_conflict_groups']} duplicate groups carry two labels, so all splits use "
              f"{num(tot['independent groups (no label conflict)'])} independent images. A simple CNN, ResNet-18, "
-             "MobileNetV3-Small and ConvNeXt-Tiny were trained with one shared protocol, three seeds each, on the frozen "
-             "IID split, on a split that holds out seven of 28 vineyards, and on a size-matched IID control. Mean ΔF1 "
-             f"(IID minus OOD) ranged from {d_res.min():+.3f} to {d_res.max():+.3f}, every 95% bootstrap interval "
-             f"contained zero, and Kendall’s tau between the two rankings was {float(tau.group(1)):.2f}. Copies of one "
-             f"photo carry different vineyard values in {cons['vineyard'][2]} of duplicate groups, so the vineyard "
-             "field probably does not describe the images and the OOD split behaves like a random group split. "
-             + (f"On an independent Portuguese dataset, by contrast, the healthy-versus-esca macro-F1 fell by "
+             "MobileNetV3-Small and ConvNeXt-Tiny were trained under one protocol with three seeds each. They were "
+             "trained on the frozen IID split, on a split that holds out seven of 28 vineyards, and on a size-matched IID "
+             f"control. Mean ΔF1 (IID minus OOD) ranged from {d_res.min():+.3f} to {d_res.max():+.3f}, every 95% "
+             f"bootstrap interval contained zero, and Kendall’s tau between the two rankings was {float(tau.group(1)):.2f}. "
+             f"Copies of one photo carry different vineyard values in {cons['vineyard'][2]} of duplicate groups. The "
+             "vineyard field therefore probably does not describe the images, and the OOD split behaves like a random "
+             "group split. "
+             + (f"On an independent Portuguese dataset, the healthy-versus-esca macro-F1 fell by "
                 f"{D['rq5'].groupby('model').dF1.mean().min():.2f} to {D['rq5'].groupby('model').dF1.mean().max():.2f} and "
-                "the ranking changed, and masking experiments show that pixels outside the green leaf carry class "
+                "the ranking changed. Masking experiments indicate that pixels outside the green leaf carry class "
                 "information. " if D["rq5"] is not None else
                 "Extensions measure corruption robustness, accuracy-efficiency trade-offs, attribution to plant versus "
                 "background pixels, and transfer to an independent dataset. ")
@@ -467,13 +489,13 @@ def build(prefix: str | None) -> Path:
     W.h2("1.1  Motivation and Task")
     W.p(f"Black rot, esca and leaf blight reduce yield and wine quality, and early recognition from leaf photographs "
         f"could let growers act before symptoms spread. The GVLiD dataset {c('gvlid')} provides 3,477 smartphone "
-        "photographs of grapevine leaves labelled as healthy, black rot, esca or leaf blight, and the course brief asks "
-        "for a four-class image classifier with labels 0 to 3 in that order. High accuracy on a random split of one "
-        "dataset is common for this kind of task, but it says little about a model deployed in another vineyard, under "
-        "other light or with another phone. Three properties make the task harder than its accuracy suggests: the "
-        "classes are imbalanced, several diseases share yellowing and brown lesions, and a dataset collected in one "
-        "campaign can contain cues, such as how leaves are held or framed, that predict the label without describing "
-        f"the disease {c('geirhos')}.")
+        "photographs of grapevine leaves labelled as healthy, black rot, esca or leaf blight. The course brief asks for "
+        "a four-class image classifier with labels 0 to 3 in that order. High accuracy on a random split of one "
+        "dataset is common for this task. It says little about a model used in another vineyard, under other light or "
+        "with another phone. Three properties make the task harder than its accuracy suggests. The classes are "
+        "imbalanced, and several diseases share yellowing and brown lesions. A dataset collected in one campaign can "
+        "also contain cues, such as how leaves are held or framed, that predict the label without describing the "
+        f"disease {c('geirhos')}.")
     W.p("The Midterm built a leakage-free baseline: an audit of duplicates and label conflicts, a frozen group-level "
         "split, four models trained under one protocol, and an error analysis. This report keeps that baseline as the "
         "control and asks whether its conclusions survive a change of evaluation protocol.")
@@ -507,24 +529,24 @@ def build(prefix: str | None) -> Path:
         "checks, with a group-level split that removes this leakage.",
         "A controlled RQ1 study with four architectures, three seeds, a vineyard-disjoint OOD split, a size-matched IID "
         "control, bootstrap intervals for ΔF1, per-class changes, Kendall’s tau and confusion matrices.",
-        "Four extension studies (corruptions, Pareto analysis, plant/background attribution, external validation) and "
-        "a manual error audit, all generated from code with prediction-level outputs.",
+        "Four extension studies: corruptions, Pareto analysis, plant/background attribution and external validation. "
+        "An error audit of 45 misclassified images complements them. All results come from code with "
+        "prediction-level outputs.",
     ])
 
     # ================================================================== 2 Background
     W.h1("2  Background and Related Work")
     W.h2("2.1  Dataset Paper and Prior Results")
-    W.p(f"GVLiD was released by Gayakwad et al. {c('gvlid')} as a curated set of 3,477 high-resolution images of Vitis "
-        "vinifera leaves in four classes, with a metadata file that records vineyard, GPS position, time of capture, "
-        "lighting, weather and device for every image. The paper describes the classes as relatively balanced, images "
-        "of both leaf surfaces taken with two smartphones in 34 vineyards between July and November 2023, an inter-rater "
-        "agreement (Cohen’s kappa) of 0.86 on a 200-image subset, and a stratified 70/15/15 split as the recommended "
-        f"protocol. We used the authors’ public image mirror {c('mirror')}. Our audit (Section 3.3) found that the files "
-        "differ from this description in several ways: many images are byte-identical copies, especially in black rot, "
-        f"so the real imbalance is {ds.loc[CLS, 'independent groups (no label conflict)'].max() / ds.loc[CLS, 'independent groups (no label conflict)'].min():.1f}:1, "
-        "and the metadata lists one device, one date and 28 vineyards. A random "
-        "file-level split of this release places copies of the same image in training and test, so scores from such "
-        "splits measure partly memorisation.")
+    W.p(f"Gayakwad et al. {c('gvlid')} released GVLiD as a curated set of 3,477 high-resolution images of Vitis "
+        "vinifera leaves in four classes. A metadata file records vineyard, GPS position, time of capture, lighting, "
+        "weather and device for every image. The paper describes the classes as relatively balanced and reports images "
+        "of both leaf surfaces, taken with two smartphones in 34 vineyards between July and November 2023. It also "
+        "reports an inter-rater agreement (Cohen’s kappa) of 0.86 on a 200-image subset and recommends a stratified "
+        f"70/15/15 split. We used the authors’ public image mirror {c('mirror')}. Our audit (Section 3.3) found that "
+        "the files differ from this description. Many images are byte-identical copies, especially in black rot, so "
+        f"the real imbalance is {ds.loc[CLS, 'independent groups (no label conflict)'].max() / ds.loc[CLS, 'independent groups (no label conflict)'].min():.1f}:1. "
+        "The metadata lists one device, one date and 28 vineyards. A random file-level split of this release places "
+        "copies of the same image in training and test, so its scores partly measure memorisation.")
     W.h2("2.2  Model Families")
     W.p(f"We compare four convolutional models, the families named in the brief. ResNet-18 {c('resnet')} uses residual "
         "connections that make deep networks trainable and is a standard transfer-learning baseline. MobileNetV3-Small "
@@ -532,18 +554,18 @@ def build(prefix: str | None) -> Path:
         f"for mobile devices. ConvNeXt-Tiny {c('convnext')} modernises the ResNet design with large kernels, layer "
         "normalisation and an inverted bottleneck, and is the largest model here. A small CNN trained from scratch "
         "(four blocks of two 3×3 convolutions with batch normalisation, about 1.2 million parameters) measures what can be "
-        f"learned without ImageNet pretraining. Vision transformers {c('vit', 'deit')} were considered but not trained, "
-        "because with about 1,400 training images and a free T4 GPU, four convolutional models with three seeds each "
-        f"were the budget for a controlled comparison. Pretrained weights come from the timm library {c('timm')}.")
+        f"learned without ImageNet pretraining. Vision transformers {c('vit', 'deit')} were considered but not trained. "
+        "With about 1,400 training images and a free T4 GPU, four convolutional models with three seeds each used the "
+        f"budget for a controlled comparison. Pretrained weights come from the timm library {c('timm')}.")
     W.h2("2.3  Related Studies on the Research Question")
     W.p(f"Zhan et al. {c('zhan')} study domain generalisation for leaf disease recognition when models trained on "
         f"laboratory images are applied to field images. Wang et al. {c('wang')} reduce the "
         "gap between grape leaf datasets with Fourier domain adaptation, which swaps low-frequency image statistics "
         f"between domains. Aarizou et al. {c('aarizou')} train esca detectors with a data-centric pipeline and test them "
-        f"across datasets, and Hasan et al. {c('hasan')} combine ensembles, distillation and quantisation for "
-        "cross-domain deployment. These studies change the dataset or the laboratory/field setting, where the shift is "
-        "visible in the pixels. Our RQ1 instead uses an acquisition variable inside one dataset, as the brief requires, "
-        "and checks whether that variable is reliable before interpreting the result. For robustness and attribution we "
+        f"across datasets. Hasan et al. {c('hasan')} combine ensembles, distillation and quantisation for cross-domain "
+        "deployment. These studies change the dataset or the laboratory/field setting, so the shift is visible in the "
+        "pixels. Our RQ1 instead uses an acquisition variable inside one dataset, as the brief requires. We check "
+        "whether that variable is reliable before interpreting the result. For robustness and attribution we "
         f"follow the corruption benchmark of Hendrycks and Dietterich {c('hendrycks')} and Grad-CAM {c('gradcam')}; "
         f"integrated gradients {c('ig')} is an alternative we did not use. For external validation we use the "
         f"Portuguese dataset of Portela et al. {c('portela', 'portela_zenodo')}.")
@@ -585,26 +607,27 @@ def build(prefix: str | None) -> Path:
         f"{A['n_near_duplicate_pairs_distinct_files']} near-duplicate pairs of re-saved images. Joining both relations "
         f"gives {num(A['n_groups'])} duplicate groups. **Label conflicts.** {A['n_conflict_groups']} groups contain the same "
         f"image under two class folders, {A['conflict_groups_by_label_set'].get('esca|leaf_blight', 0)} of them esca and "
-        f"leaf blight; their {A['n_files_in_conflict_groups']} files are excluded, because the correct label cannot be "
-        "recovered. A random file-level split, tested at the Midterm, puts "
-        "exact copies of 35.6% of the test images into training; images whose copy in training had the same label were "
-        "all classified correctly and images whose copy had the other label were all wrong.")
+        f"leaf blight. Their {A['n_files_in_conflict_groups']} files are excluded, because the correct label cannot be "
+        "recovered. A random file-level split, tested at the Midterm, puts exact copies of 35.6% of the test images "
+        "into training. Test images whose copy in training had the same label were all classified correctly, and those "
+        "whose copy had the other label were all wrong.")
     W.p("**Split protocol.** The IID split assigns whole duplicate groups to train, validation and test (70/15/15, "
         "stratified by class, seed 42), keeps one file per group, and is frozen in splits/iid_group_seed42.csv. The "
         "test split of every run is predicted once, after training; model selection uses validation macro-F1 only.")
     W.p(f"**Metadata and the OOD variable.** The metadata lists one device (Redmi Note 10 5G) for every file, all capture "
         "times on one date, and a disease field that disagrees with the folder label for 1,344 files. A device split is "
         "therefore impossible. EXIF camera tags exist only in black rot and leaf blight files, so an EXIF split would "
-        "separate classes, not domains. Lighting, weather and vineyard are filled for every file, but copies of one "
-        f"photo carry different values: {cons['lighting'][0]} of {cons['lighting'][1]} multi-file groups have more than one "
-        f"lighting value and {cons['vineyard'][0]} of {cons['vineyard'][1]} more than one vineyard. Mean brightness is "
-        f"{kw.group(1)}, {kw.group(2)} and {kw.group(3)} for sunlight, overcast and partly cloudy images (Kruskal–Wallis "
-        f"p = {kw.group(4)}). We chose the vineyard as the OOD variable because the brief asks for a split without "
-        "location leakage, which a lighting split cannot give (all 28 vineyards appear under every lighting value). "
-        f"Seven vineyards ({test_vy}) were drawn with seed 42 as the test domain, under the rule that every class has "
-        f"at least 20 test images; the first draw met it. Validation comes from the 21 training vineyards only. A "
-        "duplicate group takes the vineyard of its representative file, so no group is split across domains. The "
-        "dataset has no leaf identifier, so two photographs of one leaf could still fall in different domains.")
+        "separate classes, not domains. Lighting, weather and vineyard are filled for every file. Copies of one photo, "
+        f"however, carry different values: {cons['lighting'][0]} of {cons['lighting'][1]} multi-file groups have more than "
+        f"one lighting value, and {cons['vineyard'][0]} of {cons['vineyard'][1]} have more than one vineyard. Mean "
+        f"brightness is {kw.group(1)}, {kw.group(2)} and {kw.group(3)} for sunlight, overcast and partly cloudy images "
+        f"(Kruskal–Wallis p = {kw.group(4)}). We chose the vineyard as the OOD variable because the brief asks for a "
+        "split without location leakage. A lighting split cannot give one, since all 28 vineyards appear under every "
+        f"lighting value. Seven vineyards ({test_vy}) were drawn with seed 42 as the test domain, under the rule that "
+        f"every class has at least 20 test images; the first draw met it. Validation comes from the 21 training "
+        "vineyards only. A duplicate group takes the vineyard of its representative file, so no group is split across "
+        "domains. The dataset has no leaf identifier, so two photographs of one leaf could still fall in different "
+        "domains.")
     W.p(f"**Shortcut risk.** A logistic regression on whole-image statistics (brightness, sharpness, colour means and "
         f"spreads), which carry no lesion shape, reaches test macro-F1 {probe_all.iloc[1]} {probe_all.iloc[2]}, against 0.25 "
         "for chance. Hand-held close-ups dominate black rot and leaf blight, while healthy images mostly show canopy. "
@@ -614,16 +637,18 @@ def build(prefix: str | None) -> Path:
     W.h1("4  Methods and Experimental Protocol")
     W.h2("4.1  Preprocessing Pipeline")
     W.p("Every image is resized once to 256 × 256 pixels with bicubic interpolation and cached as JPEG (quality 95). "
-        "During training the pipeline applies, in order: random resized crop to 224 × 224 (scale 0.6–1.0, aspect ratio "
-        "0.9–1.1), horizontal flip with probability 0.5, rotation up to 15°, brightness and contrast jitter of ±0.2, "
-        "conversion to a tensor and normalisation with the ImageNet mean and standard deviation. Validation, test and "
+        "During training the pipeline first applies a random resized crop to 224 × 224 (scale 0.6–1.0, aspect ratio "
+        "0.9–1.1). It then applies a horizontal flip with probability 0.5, rotation up to 15°, and brightness and "
+        "contrast jitter of ±0.2. Finally the image is converted to a tensor and normalised with the ImageNet mean and "
+        "standard deviation. Validation, test and "
         "all extension inputs are only resized to 224 × 224 and normalised. Hue and saturation are not jittered, because "
         "lesion colour carries diagnostic information.")
     W.h2("4.2  Models and Training")
     t_cfg = W.next_table()
-    W.p(f"All models share one protocol (Table {t_cfg}): class-weighted cross-entropy with weights N/(K·n_c) from the "
-        f"training counts, AdamW {c('adamw')} with weight decay, a linear warm-up followed by cosine decay, gradient "
-        "clipping at 1.0, mixed precision on the GPU, and early stopping on validation macro-F1. The pretrained models "
+    W.p(f"All models share one protocol (Table {t_cfg}). The loss is cross-entropy with class weights N/(K·n_c) from "
+        f"the training counts. The optimiser is AdamW {c('adamw')} with weight decay, a linear warm-up and cosine decay. "
+        "Training uses gradient clipping at 1.0, mixed precision on the GPU, and early stopping on validation macro-F1. "
+        "The pretrained models "
         "use a learning rate of 3 × 10⁻⁴ and up to 30 epochs; the scratch CNN uses 10⁻³ and up to 60 epochs. These "
         "values were fixed in the configuration files before any test result was seen and were not tuned per split. "
         f"Code uses PyTorch {c('pytorch')}, timm and scikit-learn {c('sklearn')}.")
@@ -652,29 +677,31 @@ def build(prefix: str | None) -> Path:
     W.h2("4.4  RQ1 Protocol")
     W.p(f"RQ1 varies only the split file. The control is the frozen IID split with the 12 Midterm runs (four models × "
         f"seeds 0, 1, 2). The OOD split trains on {num(ood_train['total'])} images and validates on {num(ood_val['total'])} "
-        f"images from 21 vineyards and tests on {num(ood_test['total'])} images from seven other vineyards. Because the OOD "
-        f"training set is smaller than the IID one ({num(iid_r['train']['total'])}), a size-matched control trains on a "
-        f"stratified subset of {num(sm['total'])} IID training images and is evaluated on the same IID validation and test "
-        "sets; ΔF1 against this control separates the domain change from the loss of training data. Hyperparameters, "
-        "augmentation, loss, epoch budget, early-stopping rule and seeds are identical across protocols; the analysis "
-        "script checks that the configuration of every Final run equals the configuration of the IID run of the same "
-        "model, and no run differed. Every run writes the prediction CSV required by the brief (sample_id, true_label, "
-        "pred_label, four raw softmax probabilities, domain_device from EXIF, domain_lighting from the metadata).")
+        f"images from 21 vineyards, and it tests on {num(ood_test['total'])} images from seven other vineyards. The OOD "
+        f"training set is smaller than the IID one ({num(iid_r['train']['total'])}). A size-matched control therefore "
+        f"trains on a stratified subset of {num(sm['total'])} IID training images and is evaluated on the same IID "
+        "validation and test sets. ΔF1 against this control separates the domain change from the loss of training data. "
+        "Hyperparameters, augmentation, loss, epoch budget, early-stopping rule and seeds are identical across "
+        "protocols. The analysis script checks that every Final run has the same configuration as the IID run of the "
+        "same model, and no run differed. Every run writes the prediction CSV required by the brief: sample_id, "
+        "true_label, pred_label, four raw softmax probabilities, domain_device from EXIF and domain_lighting from the "
+        "metadata.")
     W.p("**Extension protocols.** RQ2 applies three corruptions at three severities to the IID test images before the "
         "evaluation transform: brightness and contrast scaled by 0.8, 0.6 and 0.4; Gaussian blur with radius 1, 2 and "
         "4 pixels at 256 px; JPEG re-compression at quality 30, 15 and 5. RQ3 combines the IID and OOD macro-F1 with "
         "parameters, GMACs, batch-1 latency, batch-64 throughput and peak training memory. RQ4 builds a vegetation "
-        f"mask from the excess-green index {c('exg')} with an Otsu threshold {c('otsu')}, closing and hole filling, then "
-        "evaluates the test set with the non-plant pixels or the plant pixels replaced by the ImageNet mean colour, and "
-        "measures the share of Grad-CAM for the true class that falls inside the mask. RQ5 applies the 12 IID checkpoints "
-        f"unchanged to the healthy and Esca complex images of the Portuguese dataset {c('portela_zenodo')}; the binary "
-        "decision compares p(healthy) with p(esca), and the in-domain reference is the same rule on the healthy and esca "
-        "images of the GVLiD IID test set. Downy mildew, powdery mildew and erineum mite are different diseases and are "
-        "not mapped to GVLiD classes. All extensions reuse saved checkpoints and need no training.")
+        f"mask from the excess-green index {c('exg')} with an Otsu threshold {c('otsu')}, closing and hole filling. It "
+        "then evaluates the test set with the non-plant pixels or the plant pixels replaced by the ImageNet mean colour. "
+        "It also measures the share of Grad-CAM for the true class that falls inside the mask. RQ5 applies the 12 IID "
+        f"checkpoints unchanged to the healthy and Esca complex images of the Portuguese dataset {c('portela_zenodo')}. "
+        "The binary decision compares p(healthy) with p(esca). The in-domain reference applies the same rule to the "
+        "healthy and esca images of the GVLiD IID test set. Downy mildew, powdery mildew and erineum mite are different "
+        "diseases and are not mapped to GVLiD classes. All extensions reuse saved checkpoints and need no training.")
     W.h2("4.5  Compute Budget")
     W.p(f"All training ran on one NVIDIA Tesla T4 on Google Colab: {n_runs_total} runs with {gpu_min:.0f} minutes of "
-        "training-loop time in total (Midterm: 12 IID runs and 2 runs on a naive split; Final: 12 OOD runs and 12 "
-        "size-matched control runs, 94.9 minutes of wall-clock time including evaluation). Per run, the pretrained models "
+        "training-loop time in total. The Midterm used 12 IID runs and 2 runs on a naive split. The Final added 12 OOD "
+        "runs and 12 size-matched control runs, which took 94.9 minutes of wall-clock time including evaluation. Per "
+        "run, the pretrained models "
         "train in two to three minutes and the scratch CNN in about five to eight minutes. The Midterm runs used torch "
         "2.11 and the Final runs torch 2.14 because Colab updated its image; timm 1.0.30 and scikit-learn 1.6.1 were the "
         "same (results/environment.md). The size-matched control and the OOD runs share one software version.")
@@ -688,7 +715,8 @@ def build(prefix: str | None) -> Path:
     rows = [[NAMES[m], base.loc[m, "macro-F1"], base.loc[m, "accuracy"], base.loc[m, "F1 black_rot"], base.loc[m, "F1 leaf_blight"]]
             for m in ORDER]
     W.table(["Model", "Macro-F1", "Accuracy", "F1 black rot", "F1 leaf blight"], rows, [3.6, 3.0, 3.0, 3.0, 3.0],
-            "Midterm baseline on the IID test set (307 images, mean ± std over 3 seeds).", font_pt=10)
+            "Midterm baseline on the IID test set (307 images, mean ± std over 3 seeds). Best values in bold.", font_pt=10,
+            bold_cells=best_cells(rows, [1, 2, 3, 4]))
 
     W.h2("5.2  RQ1 Results")
     t_rq1 = W.next_table()
@@ -699,8 +727,8 @@ def build(prefix: str | None) -> Path:
         f"its OOD macro-F1 per seed is "
         + ", ".join(f"{v:.3f}" for v in run1[(run1.protocol == 'ood') & (run1.model == big)].sort_values('seed')['macro_f1'])
         + ". Every 95% interval contains zero, so on this data we cannot distinguish the OOD test from the IID test "
-        "for any model. Against the size-matched control, which uses the same software version and the same number of "
-        "training images, the differences change sign between models"
+        "for any model. The size-matched control uses the same software version and the same number of training "
+        "images. Against it, the differences change sign between models"
         + (lambda big_: (" and are smaller than one standard deviation except for "
                          + ", ".join(f"{NAMES[m]} ({rq1.loc[m, 'ΔF1 size-matched (control - OOD)']})" for m in big_)
                          if big_ else " and are all smaller than one standard deviation"))(
@@ -708,7 +736,8 @@ def build(prefix: str | None) -> Path:
              > float(rq1.loc[m, "ΔF1 size-matched (control - OOD)"].split("±")[1])])
         + ". The size-matched IID runs score below the full IID runs for "
         + f"{sum(float(rq1.loc[m, 'F1_IID size-matched'].split('±')[0]) < float(rq1.loc[m, 'F1_IID'].split('±')[0]) for m in ORDER)}"
-        + " of the four models, so the number of training images matters at least as much as the change of vineyards.")
+        + " of the four models. On this data, the number of training images appears to matter at least as much as the "
+          "change of vineyards.")
     rows = []
     for m in ORDER:
         r = rq1.loc[m]
@@ -716,7 +745,8 @@ def build(prefix: str | None) -> Path:
                      r["F1_IID size-matched"], r["ΔF1 size-matched (control - OOD)"]])
     W.table(["Model", "F1 IID", "F1 OOD", "ΔF1", "ΔF1 95% CI", "F1 IID size-matched", "ΔF1 vs size-matched"], rows,
             [2.9, 2.3, 2.3, 2.3, 2.6, 2.3, 2.3],
-            "RQ1 comparison (macro-F1, mean ± std over 3 seeds; IID test 307 images, OOD test 526 images).", font_pt=9)
+            "RQ1 comparison (macro-F1, mean ± std over 3 seeds; IID test 307 images, OOD test 526 images). Best F1 in bold.",
+            font_pt=9, bold_cells=best_cells(rows, [1, 2, 5]))
     W.figure(FIN / "figures/rq1_f1.png", 14.5, "Test macro-F1 per seed under the IID, size-matched IID and OOD protocols; bars are means.")
     W.p(f"**Ranking.** By mean macro-F1 the IID order is "
         + " > ".join(NAMES[m] for m in rq1["F1_IID"].map(lambda s: float(s.split("±")[0])).sort_values(ascending=False).index)
@@ -726,12 +756,13 @@ def build(prefix: str | None) -> Path:
         + swaps.replace("_", "").replace("resnet18", "ResNet-18").replace("convnexttiny", "ConvNeXt-Tiny").replace(" / ", " and ")
         + ", whose OOD means differ by "
         + f"{abs(float(rq1.loc['convnext_tiny', 'F1_OOD'].split('±')[0]) - float(rq1.loc['resnet18', 'F1_OOD'].split('±')[0])):.3f}"
-        + ", far less than their seed spread. The ranking is therefore stable.")
+        + ". This gap is smaller than the seed-to-seed standard deviation of either model, so the data show no "
+          "evidence of a ranking change.")
     t_cls = W.next_table()
     pc = D["rq1cls"]
     W.p(f"**Per class.** Table {t_cls} shows that healthy and esca change by less than 0.01 for every model. The changes "
-        "for black rot and leaf blight are larger in absolute value but have standard deviations of the same size, which "
-        "is expected with 14 and 23 IID test images.")
+        "for black rot and leaf blight are larger in absolute value, but their standard deviations are of the same size. "
+        "This is expected with 14 and 23 IID test images.")
     rows = []
     for m in ORDER:
         rows.append([NAMES[m]] + [pc[(pc.model == m) & (pc["class"] == k)]["ΔF1"].iloc[0] for k in CLS])
@@ -752,14 +783,14 @@ def build(prefix: str | None) -> Path:
         s3 = {k: g.xs((k, 3), level=("corruption", "severity"))["mean"] for k in ["brightness_contrast", "gaussian_blur", "jpeg"]}
         W.p(f"Table {t2} gives the relative macro-F1 drop for each corruption and severity, and Figure {f2} the absolute "
             "macro-F1. The clean macro-F1 recomputed in this pipeline equals the Midterm values (" +
-            ", ".join(f"{NAMES[m]} {clean[m]:.3f}" for m in ORDER) + "), which confirms that the extension code evaluates "
+            ", ".join(f"{NAMES[m]} {clean[m]:.3f}" for m in ORDER) + "), as expected if the extension code evaluates "
             "the same checkpoints in the same way. Drops grow with severity for every corruption. Severity 1 of brightness "
-            "and contrast lies inside the training jitter and costs almost nothing; at severity 3 the drop ranges from "
+            "and contrast lies inside the training jitter and costs almost nothing. At severity 3 the drop ranges from "
             f"{s3['brightness_contrast'].min():.2f} ({NAMES[s3['brightness_contrast'].idxmin()]}) to "
-            f"{s3['brightness_contrast'].max():.2f} ({NAMES[s3['brightness_contrast'].idxmax()]}). ConvNeXt-Tiny is the most "
-            f"robust model to brightness/contrast and blur (blur radius 4: {s3['gaussian_blur']['convnext_tiny']:.2f} versus "
+            f"{s3['brightness_contrast'].max():.2f} ({NAMES[s3['brightness_contrast'].idxmax()]}). ConvNeXt-Tiny loses the "
+            f"least under brightness/contrast and blur: {s3['gaussian_blur']['convnext_tiny']:.2f} at blur radius 4, against "
             f"{s3['gaussian_blur'].drop('convnext_tiny').min():.2f}–{s3['gaussian_blur'].drop('convnext_tiny').max():.2f} for "
-            "the others), while all models lose a similar share under the strongest JPEG compression "
+            "the other models. Under the strongest JPEG compression all models lose a similar share "
             f"({s3['jpeg'].min():.2f}–{s3['jpeg'].max():.2f}). Pretraining alone does not give robustness: ResNet-18 loses "
             f"more than the scratch CNN under blur radius 4 ({s3['gaussian_blur']['resnet18']:.2f} versus "
             f"{s3['gaussian_blur']['simple_cnn']:.2f}). The largest mean drop is {g.loc[worst, 'mean']:.3f} for "
@@ -786,14 +817,16 @@ def build(prefix: str | None) -> Path:
         f"{par.loc['convnext_tiny', 'peak_train_mem_MB'] / par.loc['resnet18', 'peak_train_mem_MB']:.1f}× memory) without a "
         "higher IID macro-F1. MobileNetV3-Small needs "
         f"{par.loc['resnet18', 'GMACs'] / par.loc['mobilenetv3_small', 'GMACs']:.0f}× fewer MACs than ResNet-18 but is slower at "
-        f"batch size 1 ({par.loc['mobilenetv3_small', 'latency_ms']:.2f} versus {par.loc['resnet18', 'latency_ms']:.2f} ms), "
-        "because its many small layers run one after another; at batch 64 it has the highest throughput. Operation counts "
-        "therefore do not replace measured latency on the target device.")
+        f"batch size 1 ({par.loc['mobilenetv3_small', 'latency_ms']:.2f} versus {par.loc['resnet18', 'latency_ms']:.2f} ms). "
+        "A likely reason is that its many small layers run one after another. At batch 64 it has the highest "
+        "throughput. Operation counts therefore do not replace latency measured on the target device.")
     rows = [[NAMES[m], f"{par.loc[m, 'f1_iid']:.3f}", f"{par.loc[m, 'f1_ood']:.3f}" if "f1_ood" in par else "–",
              f"{par.loc[m, 'params_M']:.2f}", f"{par.loc[m, 'GMACs']:.3f}", f"{par.loc[m, 'latency_ms']:.2f}",
              f"{par.loc[m, 'throughput_bs64']:.0f}", f"{par.loc[m, 'peak_train_mem_MB']:.0f}"] for m in ORDER]
     W.table(["Model", "F1 IID", "F1 OOD", "Params (M)", "GMACs", "Latency (ms)", "Img/s bs64", "Train mem (MB)"], rows,
-            [2.9, 1.8, 1.8, 1.9, 1.7, 2.0, 2.0, 2.3], "RQ3 accuracy and cost on the T4 (macro-F1 means over 3 seeds).", font_pt=9)
+            [2.9, 1.8, 1.8, 1.9, 1.7, 2.0, 2.0, 2.3],
+            "RQ3 accuracy and cost on the T4 (macro-F1 means over 3 seeds). Best value per column in bold.", font_pt=9,
+            bold_cells=best_cells(rows, [1, 2, 6]) | best_cells(rows, [3, 4, 5, 7], higher=False))
     W.figure(FIN / "figures/rq3_pareto.png", 16, "Macro-F1 against four cost measures; lines connect Pareto-efficient models.")
     W.h3("RQ4: plant versus background attribution")
     if D["rq4m"] is None:
@@ -808,21 +841,21 @@ def build(prefix: str | None) -> Path:
         cls_ratio = gr.groupby("class").ratio.mean()
         area = gc.groupby("class").plant_area.mean()
         W.p(f"Table {t4} reports macro-F1 when the non-plant pixels or the plant pixels are replaced by the ImageNet "
-            "mean colour, and the Grad-CAM ratio (share of the map inside the vegetation mask divided by the share of "
-            f"the image the mask covers). Figure {f4} shows what the mask keeps. Removing the background costs "
-            f"{(mf['clean'] - mf['background removed']).min():.2f}–{(mf['clean'] - mf['background removed']).max():.2f} "
-            "macro-F1, and removing the plant costs more for every model, as hypothesised. However, with the plant "
-            f"removed the pretrained models still reach {mf.loc['mobilenetv3_small', 'plant removed']:.2f} "
-            f"(MobileNetV3-Small) to {mf.loc['convnext_tiny', 'plant removed']:.2f} (ConvNeXt-Tiny), far above the 0.25 of "
-            f"chance, while the scratch CNN falls to {mf.loc['simple_cnn', 'plant removed']:.2f}. The area outside the green "
-            "mask (hands, soil, sky, trunks, and brown or yellow leaf parts that the mask misses) therefore carries much "
-            "of the class information for the pretrained models. The mask also differs by class: it covers "
-            f"{area['healthy']:.0%} of a healthy image but {area['leaf_blight']:.0%} of a leaf blight image, so the framing "
-            "itself is a class cue. Grad-CAM ratios are close to 1 for healthy and esca "
-            f"({cls_ratio['healthy']:.2f} and {cls_ratio['esca']:.2f} averaged over models) and above 1 for black rot and "
-            f"leaf blight ({cls_ratio['black_rot']:.2f} and {cls_ratio['leaf_blight']:.2f}), where a single leaf fills a "
-            "hand-held close-up. Because the mask is a colour threshold, not a segmentation of the diseased leaf, these "
-            "results show that non-green pixels are used, not which of them.")
+            "mean colour. It also reports the Grad-CAM ratio: the share of the map inside the vegetation mask divided by "
+            f"the share of the image the mask covers. Figure {f4} shows what the mask keeps. Removing the background "
+            f"costs {(mf['clean'] - mf['background removed']).min():.2f}–{(mf['clean'] - mf['background removed']).max():.2f} "
+            "macro-F1, and removing the plant costs more for every model, as hypothesised. With the plant removed, "
+            f"however, the pretrained models still reach {mf.loc['mobilenetv3_small', 'plant removed']:.2f} "
+            f"(MobileNetV3-Small) to {mf.loc['convnext_tiny', 'plant removed']:.2f} (ConvNeXt-Tiny), against 0.25 for "
+            f"chance. The scratch CNN falls to {mf.loc['simple_cnn', 'plant removed']:.2f}. For the pretrained models, the "
+            "area outside the green mask therefore carries enough class information to keep most of their accuracy. That "
+            "area holds hands, soil, sky and trunks, but also brown or yellow leaf parts that the mask misses. The mask "
+            f"also differs by class: it covers {area['healthy']:.0%} of a healthy image but {area['leaf_blight']:.0%} of a "
+            "leaf blight image, which suggests that framing is itself a class cue. Grad-CAM ratios are close to 1 for "
+            f"healthy and esca ({cls_ratio['healthy']:.2f} and {cls_ratio['esca']:.2f} averaged over models). They are above "
+            f"1 for black rot and leaf blight ({cls_ratio['black_rot']:.2f} and {cls_ratio['leaf_blight']:.2f}), where a "
+            "single leaf fills a hand-held close-up. The mask is a colour threshold, not a segmentation of the diseased "
+            "leaf, so these results show that non-green pixels are used, not which of them.")
         rows = []
         for m in ORDER:
             s = mk[mk.model == m]
@@ -831,7 +864,8 @@ def build(prefix: str | None) -> Path:
             rows.append([NAMES[m]] + [pm(s[s.condition == cnd].macro_f1) for cnd in ["clean", "background removed", "plant removed"]]
                         + [f"{ratio:.2f}"])
         W.table(["Model", "F1 clean", "F1 background removed", "F1 plant removed", "Grad-CAM ratio"], rows,
-                [3.4, 3.1, 3.4, 3.4, 2.7], "RQ4 masking and Grad-CAM on the IID test set (mean ± std over 3 seeds).", font_pt=10)
+                [3.4, 3.1, 3.4, 3.4, 2.7], "RQ4 masking and Grad-CAM on the IID test set (mean ± std over 3 seeds). "
+                "Highest value per column in bold.", font_pt=10, bold_cells=best_cells(rows, [1, 2, 3, 4]))
         W.figure(FIN / "figures/rq4_mask_examples.png", 16, "Vegetation mask on two IID test images per class: original (top) and pixels kept by the mask (bottom).")
     W.h3("RQ5: external validation")
     if D["rq5"] is None:
@@ -850,8 +884,9 @@ def build(prefix: str | None) -> Path:
             f"{e5.loc['resnet18', 'recall_healthy_ext']:.2f} for ResNet-18, while recall of esca stays at "
             f"{e5['recall_esca_ext'].min():.2f}–{e5['recall_esca_ext'].max():.2f}. Without the binary restriction, "
             f"{e5['off_task_ext'].min():.0%}–{e5['off_task_ext'].max():.0%} of the external images are assigned to black rot "
-            "or leaf blight, diseases absent from that set, most likely because the Portuguese photographs show a single "
-            "framed leaf, the framing that GVLiD associates with those two classes. The ranking also changes: on the "
+            "or leaf blight, two diseases absent from that set. One possible reason is that the Portuguese photographs "
+            "show a single framed leaf, the framing that GVLiD associates with those two classes. The ranking also "
+            "changes: on the "
             "external data the order is " + " > ".join(NAMES[m] for m in order_ext) +
             f", whereas ResNet-18 led on the GVLiD test sets; ConvNeXt-Tiny loses only {e5.loc['convnext_tiny', 'dF1']:.3f}.")
         rows = []
@@ -859,32 +894,36 @@ def build(prefix: str | None) -> Path:
             s = r5[r5.model == m]
             rows.append([NAMES[m], pm(s.F1_GVLiD), pm(s.F1_external), pm(s.dF1), pm(s.recall_healthy_ext), pm(s.recall_esca_ext), pm(s.off_task_ext)])
         W.table(["Model", "Binary F1 GVLiD", "Binary F1 external", "ΔF1", "Recall healthy (ext.)", "Recall esca (ext.)", "Predicted br/lb (ext.)"],
-                rows, [2.8, 2.4, 2.4, 2.3, 2.3, 2.3, 2.3], "RQ5 external validation on the shared labels (mean ± std over 3 seeds).", font_pt=9)
+                rows, [2.8, 2.4, 2.4, 2.3, 2.3, 2.3, 2.3], "RQ5 external validation on the shared labels (mean ± std over 3 "
+                "seeds). Best value per column in bold.", font_pt=9,
+                bold_cells=best_cells(rows, [1, 2, 4, 5]) | best_cells(rows, [3, 6], higher=False))
     W.h2("5.4  Answer to the Research Questions")
     W.p(f"**RQ1.** On GVLiD, moving from the IID split to the vineyard-disjoint split did not change macro-F1 beyond "
-        f"seed variation (ΔF1 from {d_res.min():+.3f} to {d_res.max():+.3f}, all intervals containing zero) and left the "
-        f"ranking almost unchanged (tau = {float(tau.group(1)):.2f}). The hypothesis of a drop is not supported. Together "
-        "with the metadata audit, the evidence points to a vineyard field that does not describe acquisition, so this "
-        "result says that the OOD split is close to random, not that the models are robust to real vineyard changes.")
+        f"seed variation (ΔF1 from {d_res.min():+.3f} to {d_res.max():+.3f}, all intervals containing zero). The ranking "
+        f"stayed almost unchanged (tau = {float(tau.group(1)):.2f}). The hypothesis of a drop is not supported. With the "
+        "metadata audit, the evidence suggests that the vineyard field does not describe acquisition. The result "
+        "therefore indicates that the OOD split is close to random, not that the models are robust to real vineyard "
+        "changes.")
     for k, txt in [("RQ2", D["rq2"]), ("RQ4", D["rq4m"]), ("RQ5", D["rq5"])]:
         if txt is None:
             W.pending(f"one-sentence answer to {k} after its results exist")
     if D["rq2"] is not None:
-        W.p("**RQ2.** Partly supported: the drop grows with severity for every corruption, but only ConvNeXt-Tiny is "
-            "clearly more robust; ResNet-18 is not more robust to blur than the scratch CNN.")
+        W.p("**RQ2.** Partly supported. The drop grows with severity for every corruption, but only ConvNeXt-Tiny loses "
+            "markedly less than the others under brightness/contrast and blur. ResNet-18 is not more robust to blur than "
+            "the scratch CNN.")
     if D["rq4m"] is not None:
         mf_ = D["rq4m"].groupby(["model", "condition"]).macro_f1.mean().unstack()
-        W.p("**RQ4.** Supported in direction but with a shortcut caveat: removing the plant costs more than removing the "
+        W.p("**RQ4.** Supported in direction, with a shortcut caveat. Removing the plant costs more than removing the "
             f"background, yet the pretrained models keep a macro-F1 of {mf_.loc[['resnet18', 'mobilenetv3_small', 'convnext_tiny'], 'plant removed'].min():.2f} "
-            f"or more without the green plant pixels, so context and framing carry class information.")
+            f"or more without the green plant pixels. Context and framing therefore carry class information.")
     if D["rq5"] is not None:
         e5_ = D["rq5"].groupby("model").mean(numeric_only=True)
-        W.p(f"**RQ5.** Supported: on an independent dataset the shared-label macro-F1 drops by "
-            f"{e5_['dF1'].min():.2f}–{e5_['dF1'].max():.2f} and the model ranking changes. Unlike the metadata split of "
-            "RQ1, a real change of acquisition (country, cultivars, phones, photographers) produces a large and "
-            "model-dependent drop.")
-    W.p(f"**RQ3.** Supported: {NAMES[best]} is the most accurate model on the IID test set, the scratch CNN is the cheapest, "
-        "and MAC counts and measured latency rank MobileNetV3-Small differently.")
+        W.p(f"**RQ5.** Supported. On an independent dataset the shared-label macro-F1 drops by "
+            f"{e5_['dF1'].min():.2f}–{e5_['dF1'].max():.2f}, and the model ranking changes. Unlike the metadata split of "
+            "RQ1, a real change of acquisition (country, cultivars, phones, photographers) comes with a drop whose size "
+            "depends on the model.")
+    W.p(f"**RQ3.** Supported. {NAMES[best]} is the most accurate model on the IID test set, and the scratch CNN is the "
+        "cheapest. MAC counts and measured latency rank MobileNetV3-Small differently.")
 
     # ================================================================== 6 Error analysis
     W.h1("6  Error Analysis")
@@ -902,7 +941,7 @@ def build(prefix: str | None) -> Path:
     a_i, b_i, e_i = br_lb(cm_iid)
     a_o, b_o, e_o = br_lb(cm_ood)
     W.p(f"Figure {f6} shows the OOD confusion matrices summed over seeds. As in the IID protocol, healthy and esca are "
-        f"almost always correct, and the dominant confusion is between black rot and leaf blight: on the OOD test set, "
+        "almost always correct. The most frequent confusion is between black rot and leaf blight. On the OOD test set, "
         f"black rot was predicted as leaf blight {a_o} times and leaf blight as black rot {b_o} times, out of {e_o} errors "
         f"over 12 runs (IID: {a_i}, {b_i} and {e_i}). These counts add up four models and three seeds on the same test "
         "images, so they are not independent errors.")
@@ -918,11 +957,11 @@ def build(prefix: str | None) -> Path:
         n_team = n_checked - n_ai
         who_txt = ""
         if n_ai:
-            who_txt = (f" {n_ai} of the {n_checked} inspected images were tagged by a generative AI model (Claude, "
-                       "Anthropic) that looked at each image, as declared in Appendix C"
-                       + (f"; {n_team} were tagged or re-checked by team members." if n_team else
-                          "; the team did not re-tag them, so these tags are an AI-assisted audit rather than a "
-                          "fully manual one."))
+            who_txt = ((" All" if n_ai == n_checked else f" {n_ai} of the") + f" {n_checked} inspected images were tagged "
+                       "by a generative AI model (Claude, Anthropic) that looked at each image, as declared in Appendix C."
+                       + (f" {n_team} were tagged or re-checked by team members." if n_team else
+                          " The team did not re-tag them, so these tags form an AI-assisted audit rather than a fully "
+                          "manual one."))
         W.p(f"The error audit lists every misclassified test image: {n_iid} distinct IID images and {n_ood} distinct OOD "
             "images (results/final/failure_audit.csv, with numbered contact sheets). For each inspected image we "
             "recorded the framing, a visible hand, sky or soil, lesion visibility, blur, the likely cause of the error "
@@ -944,8 +983,8 @@ def build(prefix: str | None) -> Path:
                 + f""
                   f"{int((ck['shortcut_example (yes/no)'] == 'unsure').sum())} as possible ones, where the background or "
                   "framing, rather than the lesion, may explain the prediction. Images labelled healthy that show "
-                  "visible necrosis were tagged as doubtful labels; they suggest that some residual label noise remains "
-                  "after removing the conflicting duplicate groups.")
+                  "visible necrosis were tagged as doubtful labels. They suggest that some label noise remains after "
+                  "removing the conflicting duplicate groups.")
             ck_sorted = ck.assign(_w=ck["runs_wrong"].astype(int)).sort_values("_w", ascending=False)
             picks = []
             for cond in [ck_sorted["shortcut_example (yes/no)"] == "yes", ck_sorted["likely_cause"] == "similar symptoms",
@@ -963,41 +1002,44 @@ def build(prefix: str | None) -> Path:
     if top is not None:
         def most(s):  # "black_rot x10; esca x2" -> "black rot"
             return s.split(";")[0].rsplit(" x", 1)[0].replace("_", " ")
-        W.p("The most frequent OOD failures were " + "; ".join(
-            f"{r.sample_id}, {'an' if CLS_TXT[r.true_label][0] in 'aeiou' else 'a'} {CLS_TXT[r.true_label]} image predicted as {most(r.predicted_as)} in {r.runs_wrong} of "
-            f"{r.runs_total} runs (camera: {r.domain_device.replace('no_exif', 'no EXIF')})" for r in top.itertuples()) + ".")
+        W.p("The three most frequent OOD failures follow. " + " ".join(
+            f"{r.sample_id} ({CLS_TXT[r.true_label]}) was predicted as {most(r.predicted_as)} in {r.runs_wrong} of "
+            f"{r.runs_total} runs (camera: {r.domain_device.replace('no_exif', 'no EXIF')})." for r in top.itertuples()))
 
     # ================================================================== 7 Limitations
     W.h1("7  Limitations, Ethics and Conclusion")
     W.h2("7.1  Limitations and Threats to Validity")
     W.bullets([
         "No verified acquisition variable: the device field has one value, and lighting, weather and vineyard differ "
-        "between copies of one photograph, so RQ1 tests a split that is close to random rather than a real domain shift.",
+        "between copies of one photograph. RQ1 therefore tests a split that is close to random rather than a real "
+        "domain shift.",
         f"Small test classes: {num(iid_r['test']['black_rot'])} black rot and {num(iid_r['test']['leaf_blight'])} leaf blight "
         f"IID test images ({num(ood_test['black_rot'])} and {num(ood_test['leaf_blight'])} in the OOD test set), so per-class "
         "results vary strongly between seeds.",
         "Possible subject leakage: the dataset has no leaf identifier, and both sides of a leaf may have been photographed.",
         "Label noise: 182 duplicate groups carry two labels; they were removed, but other errors in single-copy images "
         "cannot be detected.",
-        "Three seeds per model, one hyperparameter setting for all splits, and latency measured only on a T4 GPU; the "
-        "Midterm and Final runs used different torch versions (2.11 and 2.14).",
+        "Limited budget: three seeds per model, one hyperparameter setting for all splits, and latency measured only on "
+        "a T4 GPU. The Midterm and Final runs also used different torch versions (2.11 and 2.14).",
     ])
     W.h2("7.2  Ethical Considerations")
     W.p(f"GVLiD and the Portuguese dataset are published under CC BY 4.0 {c('gvlid', 'portela_zenodo')}; we cite both and do "
         "not redistribute the images. The photographs show leaves and occasionally hands, with no faces or personal "
-        "data. A classifier trained on one region and two phones may fail silently in other vineyards; a deployed tool "
-        "should report its uncertainty and be validated locally before growers act on its output, since a missed esca "
-        "or black rot case can spread the disease and a false alarm can lead to unnecessary fungicide use.")
+        "data. A classifier trained on one region and two phones may fail silently in other vineyards, as RQ5 "
+        "illustrates. A deployed tool should report its uncertainty and be validated locally before growers act on its "
+        "output. A missed esca or black rot case can spread the disease, and a false alarm can lead to unnecessary "
+        "fungicide use.")
     W.h2("7.3  Conclusion")
     W.p("We asked whether macro-F1 and model rankings change when GVLiD is evaluated on a vineyard-disjoint split "
         "instead of the IID control. After removing the dataset’s duplicates and label conflicts, four models with three "
-        "seeds each showed no measurable drop and an almost unchanged ranking. The audit explains why: the metadata that "
-        "defines the domains does not follow the images, so the split cannot create a real shift. "
-        + ("When the same checkpoints met a real change of acquisition, the Portuguese dataset of RQ5, binary macro-F1 "
-           "fell substantially and the ranking changed, and RQ4 showed that the models use pixels outside the green "
-           "plant. " if D["rq5"] is not None else "")
-        + "The main lesson is that a domain split is only as valid as the variable behind it, and that checking that "
-          "variable is part of the experiment.")
+        "seeds each showed no measurable drop and an almost unchanged ranking. The audit offers an explanation: the "
+        "metadata that defines the domains does not follow the images, so the split is unlikely to create a real shift. "
+        + (f"On a real change of acquisition, the Portuguese dataset of RQ5, the same checkpoints lost "
+           f"{D['rq5'].groupby('model').dF1.mean().min():.2f}–{D['rq5'].groupby('model').dF1.mean().max():.2f} binary "
+           "macro-F1 and changed rank. RQ4 indicated that the models also use pixels outside the green plant. "
+           if D["rq5"] is not None else "")
+        + "A domain split is only as valid as the variable behind it, and checking that variable belongs to the "
+          "experiment.")
 
     # ================================================================== references + appendices
     W.h1("References")
@@ -1038,6 +1080,8 @@ def build(prefix: str | None) -> Path:
         ai_rows.append(["Claude (Anthropic), via Claude Code", f"Looking at {int(au['checked_by'].str.startswith('Claude').sum())} "
                         "misclassified test images and drafting their error-audit tags (framing, visible context, likely "
                         "cause, shortcut flag)", "results/final/failure_audit.csv, Section 6.2"])
+    ai_rows.append(["academic-humanizer skill (AIScientists-Dev) with Claude", "Revising sentence length and verb "
+                    "strength of the drafted prose; no number, result or citation was changed", "Abstract, Sections 1-7"])
     W.table(["Tool", "Purpose", "Sections or files affected"], ai_rows, [4.0, 8.0, 4.0], "Generative AI tools used.", font_pt=10)
     W.p("Every number in the report is read from files produced by the submitted code, and every reference was checked "
         "against its source. The team remains responsible for all claims.")
