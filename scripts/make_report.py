@@ -1004,7 +1004,9 @@ def build(prefix: str | None) -> Path:
     for i, k in enumerate(_cited, 1):
         W.para(f"[{i}]\t{REFS[k]}", "Reference")
     W.h1("Appendix A  Reproducibility")
-    W.p("The commands below reproduce every table and figure of this report; they match code/README.md.")
+    W.p("The commands below reproduce every table and figure of this report; they match code/README.md. The code, "
+        "splits, configurations, executed notebooks and result files are also published at "
+        "https://github.com/Zewieee/GVLiD-P01-G12.")
     W.code([
         "# Google Colab (T4 GPU) or a local Python 3.11+ environment",
         "pip install -r code/requirements.txt",
